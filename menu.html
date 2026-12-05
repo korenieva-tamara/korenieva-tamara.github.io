@@ -26,6 +26,7 @@
       justify-content: space-between;
       align-items: center;
       padding: 20px 36px 8px;
+      flex-shrink: 0;
     }
 
     .back-arrow {
@@ -53,21 +54,22 @@
     .menu-container {
       width: 100%;
       max-width: 1440px;
-      margin: 18px auto 0;
-      padding: 0 36px;
+      margin: 0 auto;
+      padding: 16px 36px 0;
       flex: 1 0 auto;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
     }
 
-    /* Рівномірний рядок головного меню */
+    /* Меню рівно посередині білого простору по вертикалі */
     .menu-grid {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       gap: 18px;
       width: 100%;
+      margin-top: auto;
+      margin-bottom: auto;
     }
 
     .menu-col {
@@ -117,14 +119,13 @@
       cursor: default;
     }
 
-    /* Метелики нижче, ближче до квітів, в одну стрічку */
+    /* Метелики внизу над квітами в одну стрічку */
     .butterflies-row {
       display: flex;
       justify-content: center;
       align-items: center;
       gap: 120px;
-      margin-top: auto;
-      padding-top: 44px;
+      padding-top: 20px;
       padding-bottom: 14px;
       min-height: 60px;
       pointer-events: none;
@@ -228,7 +229,7 @@
       }
 
       .menu-container {
-        padding: 0 20px;
+        padding: 12px 20px 0;
       }
 
       .menu-grid {
@@ -243,7 +244,7 @@
 
       .butterflies-row {
         gap: 48px;
-        padding-top: 28px;
+        padding-top: 24px;
       }
     }
 
