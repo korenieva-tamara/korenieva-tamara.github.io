@@ -25,7 +25,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 20px 36px 8px;
+      padding: 22px 40px 10px;
       flex-shrink: 0;
     }
 
@@ -55,18 +55,18 @@
       width: 100%;
       max-width: 1440px;
       margin: 0 auto;
-      padding: 16px 36px 0;
+      padding: 16px 40px 0;
       flex: 1 0 auto;
       display: flex;
       flex-direction: column;
     }
 
-    /* Меню рівно посередині білого простору по вертикалі */
+    /* Головне меню рівно по центру білого поля по вертикалі */
     .menu-grid {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 18px;
+      gap: 20px;
       width: 100%;
       margin-top: auto;
       margin-bottom: auto;
@@ -92,6 +92,10 @@
       color: #4f6224;
     }
 
+    .menu-heading.is-placeholder {
+      cursor: default;
+    }
+
     /* Підменю трохи нижче від заголовка */
     .sub-list {
       display: flex;
@@ -115,79 +119,96 @@
       text-underline-offset: 3px;
     }
 
-    .menu-heading.is-placeholder {
-      cursor: default;
-    }
-
-    /* Метелики внизу над квітами в одну стрічку */
+    /* Три метелики в одну горизонтальну стрічку над квітами */
     .butterflies-row {
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 120px;
-      padding-top: 20px;
-      padding-bottom: 14px;
+      gap: 56px;
+      padding-top: 24px;
+      padding-bottom: 16px;
       min-height: 60px;
       pointer-events: none;
     }
 
-    .butterfly-wrap {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+    .bf {
+      width: 34px;
+      height: 28px;
+      position: relative;
       animation: drift-line 8s ease-in-out infinite;
     }
 
-    .butterfly-wrap.b2 {
+    .bf.yellow {
       animation-delay: -2.5s;
     }
 
-    .butterfly-wrap.b3 {
+    .bf.green {
       animation-delay: -5s;
     }
 
-    .butterfly-wings {
-      display: inline-block;
-      transform-origin: center;
-      animation: flap 0.55s ease-in-out infinite alternate;
+    .bf .wing {
+      position: absolute;
+      top: 3px;
+      width: 15px;
+      height: 19px;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      box-shadow: 0 2px 3px rgba(0, 0, 0, 0.12);
     }
 
-    .butterfly-wrap.b2 .butterfly-wings {
-      animation-duration: 0.48s;
+    .bf .wing.left {
+      left: 2px;
+      transform-origin: right center;
+      animation: flapLeft 0.42s ease-in-out infinite alternate;
     }
 
-    .butterfly-wrap.b3 .butterfly-wings {
-      animation-duration: 0.62s;
+    .bf .wing.right {
+      right: 2px;
+      transform-origin: left center;
+      animation: flapRight 0.42s ease-in-out infinite alternate;
     }
 
-    .butterfly-wings svg {
-      width: 42px;
-      height: 34px;
-      display: block;
-      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.14));
+    .bf .body {
+      position: absolute;
+      left: 50%;
+      top: 6px;
+      width: 3px;
+      height: 14px;
+      background: #2f2f2f;
+      border-radius: 2px;
+      transform: translateX(-50%);
+      z-index: 2;
     }
 
-    @keyframes flap {
-      0% {
-        transform: scaleX(1) rotate(-3deg);
-      }
-      100% {
-        transform: scaleX(0.32) rotate(4deg);
-      }
+    .bf.purple .wing {
+      background: linear-gradient(135deg, #c44dff, #9b59b6);
+    }
+
+    .bf.yellow .wing {
+      background: linear-gradient(135deg, #ffd700, #e6b800);
+    }
+
+    .bf.green .wing {
+      background: linear-gradient(135deg, #6b7c3a, #8bc34a);
+    }
+
+    @keyframes flapLeft {
+      from { transform: rotateY(0deg) scaleX(1); }
+      to   { transform: rotateY(55deg) scaleX(0.78); }
+    }
+
+    @keyframes flapRight {
+      from { transform: rotateY(0deg) scaleX(1); }
+      to   { transform: rotateY(-55deg) scaleX(0.78); }
     }
 
     @keyframes drift-line {
-      0%, 100% {
-        transform: translateX(0px);
-      }
-      50% {
-        transform: translateX(14px);
-      }
+      0%, 100% { transform: translateX(0px); }
+      50%      { transform: translateX(12px); }
     }
 
     .flower-strip {
       width: 100%;
-      height: 150px;
+      height: 155px;
       background-color: #e6e0c8;
       overflow: hidden;
       flex-shrink: 0;
@@ -197,12 +218,13 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center;
       display: block;
     }
 
     @media (max-width: 1280px) {
       .menu-grid {
-        gap: 12px;
+        gap: 14px;
       }
 
       .menu-heading {
@@ -212,19 +234,15 @@
       .sub-link {
         font-size: 17px;
       }
-
-      .butterflies-row {
-        gap: 80px;
-      }
     }
 
     @media (max-width: 960px) {
       .top {
-        padding: 16px 20px 8px;
+        padding: 18px 20px 8px;
       }
 
       .logo {
-        font-size: 17px;
+        font-size: 18px;
         letter-spacing: 2px;
       }
 
@@ -243,19 +261,31 @@
       }
 
       .butterflies-row {
-        gap: 48px;
+        gap: 38px;
         padding-top: 24px;
       }
     }
 
-    @media (max-width: 560px) {
+    @media (max-width: 600px) {
+      .top {
+        padding: 16px 18px 8px;
+      }
+
       .menu-grid {
         flex-direction: column;
         gap: 18px;
       }
 
+      .menu-heading {
+        font-size: 22px;
+      }
+
+      .butterflies-row {
+        gap: 28px;
+      }
+
       .flower-strip {
-        height: 110px;
+        height: 115px;
       }
     }
   </style>
@@ -280,7 +310,7 @@
         <a href="artistic-series.html" class="menu-heading" id="m-artistic">Artistic Series</a>
         <div class="sub-list">
           <a href="out-of-darkness.html" class="sub-link" id="s-darkness">Out of Darkness</a>
-          <a href="searching-for-colors.html" class="sub-link" id="s-colors">Searching for Colors…</a>
+          <a href="colors.html" class="sub-link" id="s-colors">Searching for Colors…</a>
           <a href="photo-watercolors.html" class="sub-link" id="s-watercolors">Photo-Watercolors</a>
           <a href="collages.html" class="sub-link" id="s-collages">Collages</a>
         </div>
@@ -297,7 +327,7 @@
         <div class="sub-list">
           <a href="passing-by.html" class="sub-link" id="s-passing">Passing By…</a>
           <a href="rural-life.html" class="sub-link" id="s-rural">Rural Life</a>
-          <a href="sviatohirsk.html" class="sub-link" id="s-sviatohirsk">Sviatohirsk, Ukraine - Before 2022</a>
+          <a href="sviatohirsk.html" class="sub-link" id="s-sviatohirsk">Sviatohirsk, Ukraine — Before 2022</a>
           <a href="mrs-hannusia.html" class="sub-link" id="s-hannusia">Mrs. Hannusia</a>
         </div>
       </div>
@@ -319,48 +349,28 @@
 
     </div>
 
-    <!-- Метелики в одну стрічку нижче, ближче до квітів -->
+    <!-- Три метелики в одну стрічку над квітами -->
     <div class="butterflies-row" aria-hidden="true">
-      <div class="butterfly-wrap b1">
-        <div class="butterfly-wings">
-          <svg viewBox="0 0 64 52" xmlns="http://www.w3.org/2000/svg">
-            <path d="M32 24 C22 6, 4 6, 8 24 C10 32, 22 30, 32 26 Z" fill="#b84db8"/>
-            <path d="M32 26 C20 30, 10 42, 18 47 C24 50, 30 38, 32 28 Z" fill="#9a379c"/>
-            <path d="M32 24 C42 6, 60 6, 56 24 C54 32, 42 30, 32 26 Z" fill="#b84db8"/>
-            <path d="M32 26 C44 30, 54 42, 46 47 C40 50, 34 38, 32 28 Z" fill="#9a379c"/>
-            <ellipse cx="32" cy="27" rx="2" ry="11" fill="#2f2f2f"/>
-          </svg>
-        </div>
+      <div class="bf purple">
+        <div class="wing left"></div>
+        <div class="wing right"></div>
+        <div class="body"></div>
       </div>
-
-      <div class="butterfly-wrap b2">
-        <div class="butterfly-wings">
-          <svg viewBox="0 0 64 52" xmlns="http://www.w3.org/2000/svg">
-            <path d="M32 24 C22 6, 4 6, 8 24 C10 32, 22 30, 32 26 Z" fill="#f2c419"/>
-            <path d="M32 26 C20 30, 10 42, 18 47 C24 50, 30 38, 32 28 Z" fill="#d9a70b"/>
-            <path d="M32 24 C42 6, 60 6, 56 24 C54 32, 42 30, 32 26 Z" fill="#f2c419"/>
-            <path d="M32 26 C44 30, 54 42, 46 47 C40 50, 34 38, 32 28 Z" fill="#d9a70b"/>
-            <ellipse cx="32" cy="27" rx="2" ry="11" fill="#2f2f2f"/>
-          </svg>
-        </div>
+      <div class="bf yellow">
+        <div class="wing left"></div>
+        <div class="wing right"></div>
+        <div class="body"></div>
       </div>
-
-      <div class="butterfly-wrap b3">
-        <div class="butterfly-wings">
-          <svg viewBox="0 0 64 52" xmlns="http://www.w3.org/2000/svg">
-            <path d="M32 24 C22 6, 4 6, 8 24 C10 32, 22 30, 32 26 Z" fill="#63a838"/>
-            <path d="M32 26 C20 30, 10 42, 18 47 C24 50, 30 38, 32 28 Z" fill="#4b8926"/>
-            <path d="M32 24 C42 6, 60 6, 56 24 C54 32, 42 30, 32 26 Z" fill="#63a838"/>
-            <path d="M32 26 C44 30, 54 42, 46 47 C40 50, 34 38, 32 28 Z" fill="#4b8926"/>
-            <ellipse cx="32" cy="27" rx="2" ry="11" fill="#2f2f2f"/>
-          </svg>
-        </div>
+      <div class="bf green">
+        <div class="wing left"></div>
+        <div class="wing right"></div>
+        <div class="body"></div>
       </div>
     </div>
   </main>
 
   <div class="flower-strip">
-    <img id="menu-bg-img" src="menu-bg.jpg" alt="Flowers">
+    <img id="menu-bg-img" src="menu-bg.jpg" alt="">
   </div>
 
   <script>
@@ -372,34 +382,81 @@
       }
     });
 
+    const translations = {
+      en: {
+        title: "Menu — Korenieva Tamara",
+        backTitle: "Back",
+        about: "About",
+        artistic: "Artistic Series",
+        "out-of-darkness": "Out of Darkness",
+        colors: "Searching for Colors…",
+        "photo-watercolors": "Photo-Watercolors",
+        collages: "Collages",
+        macro: "Macro",
+        photography: "Photography",
+        "passing-by": "Passing By…",
+        "rural-life": "Rural Life",
+        sviatohirsk: "Sviatohirsk, Ukraine — Before 2022",
+        "mrs-hannusia": "Mrs. Hannusia",
+        video: "Video",
+        exhibitions: "Exhibitions",
+        contact: "Contact"
+      },
+      uk: {
+        title: "Меню — Korenieva Tamara",
+        backTitle: "Назад",
+        about: "Про мене",
+        artistic: "Художні серії",
+        "out-of-darkness": "З темряви",
+        colors: "У пошуках кольорів…",
+        "photo-watercolors": "Фотоакварелі",
+        collages: "Колажі",
+        macro: "Макро",
+        photography: "Фотографія",
+        "passing-by": "Проходячи повз…",
+        "rural-life": "В селі…",
+        sviatohirsk: "Святогірськ, Україна — до 2022",
+        "mrs-hannusia": "Пані Ганнуся",
+        video: "Відео",
+        exhibitions: "Виставки",
+        contact: "Контакти"
+      }
+    };
+
     const savedLang = localStorage.getItem('siteLang') || 'en';
     document.documentElement.lang = savedLang;
 
-    if (savedLang === 'uk') {
-      document.title = 'Меню — Korenieva Tamara';
-      document.getElementById('back-btn').setAttribute('title', 'Назад');
-      document.getElementById('back-btn').setAttribute('aria-label', 'Назад');
+    const dict = translations[savedLang] || translations.en;
+    document.title = dict.title;
 
-      document.getElementById('m-about').textContent = 'Про мене';
+    const backBtn = document.getElementById('back-btn');
+    backBtn.setAttribute('title', dict.backTitle);
+    backBtn.setAttribute('aria-label', dict.backTitle);
 
-      document.getElementById('m-artistic').textContent = 'Художні серії';
-      document.getElementById('s-darkness').textContent = 'Із темряви';
-      document.getElementById('s-colors').textContent = 'У пошуках кольору…';
-      document.getElementById('s-watercolors').textContent = 'Фото-акварелі';
-      document.getElementById('s-collages').textContent = 'Колажі';
+    const map = {
+      'm-about': 'about',
+      'm-artistic': 'artistic',
+      's-darkness': 'out-of-darkness',
+      's-colors': 'colors',
+      's-watercolors': 'photo-watercolors',
+      's-collages': 'collages',
+      'm-macro': 'macro',
+      'm-photo': 'photography',
+      's-passing': 'passing-by',
+      's-rural': 'rural-life',
+      's-sviatohirsk': 'sviatohirsk',
+      's-hannusia': 'mrs-hannusia',
+      'm-video': 'video',
+      'm-exhibitions': 'exhibitions',
+      'm-contact': 'contact'
+    };
 
-      document.getElementById('m-macro').textContent = 'Макро';
-
-      document.getElementById('m-photo').textContent = 'Фотографія';
-      document.getElementById('s-passing').textContent = 'Повз…';
-      document.getElementById('s-rural').textContent = 'Сільське життя';
-      document.getElementById('s-sviatohirsk').textContent = 'Святогірськ, Україна — До 2022 року';
-      document.getElementById('s-hannusia').textContent = 'Пані Ганнуся';
-
-      document.getElementById('m-video').textContent = 'Відео';
-      document.getElementById('m-exhibitions').textContent = 'Виставки';
-      document.getElementById('m-contact').textContent = 'Контакти';
-    }
+    Object.entries(map).forEach(([id, key]) => {
+      const el = document.getElementById(id);
+      if (el && dict[key]) {
+        el.textContent = dict[key];
+      }
+    });
 
     document.getElementById('m-exhibitions').addEventListener('click', function (e) {
       e.preventDefault();
