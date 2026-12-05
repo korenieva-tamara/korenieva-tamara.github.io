@@ -3,200 +3,407 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>In Search of Color — Korenieva Tamara</title>
+  <title>Menu — Korenieva Tamara</title>
   <style>
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       margin: 0;
       font-family: Arial, sans-serif;
-      background-color: white;
-      color: #333;
+      background-color: #ffffff;
+      color: #2f2f2f;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-x: hidden;
     }
 
     .top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 28px 40px 10px;
+      padding: 20px 36px 8px;
+      flex-shrink: 0;
     }
 
-    .close-icon {
-      font-size: 28px;
+    .back-arrow {
+      font-size: 32px;
       text-decoration: none;
-      color: #333;
+      color: #2f2f2f;
       line-height: 1;
+      padding: 4px 8px;
+      transition: color 0.2s ease, transform 0.2s ease;
     }
 
-    .close-icon:hover {
-      color: #6b7c3a;
+    .back-arrow:hover {
+      color: #4f6224;
+      transform: translateX(-3px);
     }
 
     .logo {
       font-size: 22px;
-      letter-spacing: 3px;
-      color: #6b7c3a;
+      letter-spacing: 3.5px;
+      color: #4f6224;
       margin: 0;
-      font-weight: normal;
+      font-weight: 600;
     }
 
-    .content {
-      max-width: 1200px;
-      margin: 40px auto 80px;
-      padding: 0 40px;
-    }
-
-    .title {
-      font-size: 28px;
-      font-weight: normal;
-      margin-bottom: 18px;
-      color: #333;
-    }
-
-    .title .accent {
-      color: #b22222;
-    }
-
-    .quote {
-      font-size: 15px;
-      color: #6b7c3a;
-      max-width: 620px;
-      line-height: 1.5;
-      margin-bottom: 8px;
-    }
-
-    .author {
-      font-size: 14px;
-      color: #6b7c3a;
-      margin-bottom: 16px;
-    }
-
-    .personal {
-      font-family: Georgia, serif;
-      font-style: italic;
-      font-size: 16px;
-      color: #c9a227;
-      margin-bottom: 40px;
-    }
-
-    .gallery {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1.15fr;
-      grid-template-rows: auto auto;
-      gap: 20px;
-    }
-
-    .gallery img {
+    .menu-container {
       width: 100%;
-      display: block;
-      cursor: pointer;
-      transition: opacity 0.3s;
-      object-fit: cover;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 16px 36px 0;
+      flex: 1 0 auto;
+      display: flex;
+      flex-direction: column;
     }
 
-    .gallery img:hover {
-      opacity: 0.9;
-    }
-
-    .img1 { grid-column: 1; grid-row: 1; }
-    .img2 { grid-column: 2; grid-row: 1; }
-    .img3 { grid-column: 1; grid-row: 2; }
-    .img4 { grid-column: 2; grid-row: 2; }
-    .img5 { 
-      grid-column: 3; 
-      grid-row: 1 / 3; 
-      height: 100%;
-      max-height: 520px;
-      object-fit: cover;
-      align-self: start;
-    }
-
-    /* Повноекранний перегляд */
-    .lightbox {
-      display: none;
-      position: fixed;
-      top: 0;
-      left: 0;
+    /* Меню рівно посередині білого простору по вертикалі */
+    .menu-grid {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 18px;
       width: 100%;
-      height: 100%;
-      background: rgba(0,0,0,0.92);
-      z-index: 1000;
+      margin-top: auto;
+      margin-bottom: auto;
+    }
+
+    .menu-col {
+      display: flex;
+      flex-direction: column;
+      flex: 0 1 auto;
+    }
+
+    .menu-heading {
+      font-size: 29px;
+      font-weight: 500;
+      color: #222222;
+      text-decoration: none;
+      line-height: 1.25;
+      white-space: nowrap;
+      transition: color 0.2s ease;
+    }
+
+    .menu-heading:hover {
+      color: #4f6224;
+    }
+
+    /* Підменю трохи нижче від заголовка */
+    .sub-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .sub-link {
+      font-size: 19px;
+      font-weight: 400;
+      color: #657933;
+      text-decoration: none;
+      line-height: 1.35;
+      transition: color 0.2s ease;
+    }
+
+    .sub-link:hover {
+      color: #2f2f2f;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .menu-heading.is-placeholder {
+      cursor: default;
+    }
+
+    /* Метелики внизу над квітами в одну стрічку */
+    .butterflies-row {
+      display: flex;
       justify-content: center;
       align-items: center;
+      gap: 120px;
+      padding-top: 20px;
+      padding-bottom: 14px;
+      min-height: 60px;
+      pointer-events: none;
     }
 
-    .lightbox.active {
-      display: flex;
+    .butterfly-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      animation: drift-line 8s ease-in-out infinite;
     }
 
-    .lightbox img {
-      max-width: 90%;
-      max-height: 90%;
-      object-fit: contain;
+    .butterfly-wrap.b2 {
+      animation-delay: -2.5s;
     }
 
-    .lightbox-close {
-      position: absolute;
-      top: 25px;
-      right: 35px;
-      color: white;
-      font-size: 36px;
-      cursor: pointer;
-      text-decoration: none;
+    .butterfly-wrap.b3 {
+      animation-delay: -5s;
+    }
+
+    .butterfly-wings {
+      display: inline-block;
+      transform-origin: center;
+      animation: flap 0.55s ease-in-out infinite alternate;
+    }
+
+    .butterfly-wrap.b2 .butterfly-wings {
+      animation-duration: 0.48s;
+    }
+
+    .butterfly-wrap.b3 .butterfly-wings {
+      animation-duration: 0.62s;
+    }
+
+    .butterfly-wings svg {
+      width: 42px;
+      height: 34px;
+      display: block;
+      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.14));
+    }
+
+    @keyframes flap {
+      0% {
+        transform: scaleX(1) rotate(-3deg);
+      }
+      100% {
+        transform: scaleX(0.32) rotate(4deg);
+      }
+    }
+
+    @keyframes drift-line {
+      0%, 100% {
+        transform: translateX(0px);
+      }
+      50% {
+        transform: translateX(14px);
+      }
+    }
+
+    .flower-strip {
+      width: 100%;
+      height: 150px;
+      background-color: #e6e0c8;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .flower-strip img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    @media (max-width: 1280px) {
+      .menu-grid {
+        gap: 12px;
+      }
+
+      .menu-heading {
+        font-size: 24px;
+      }
+
+      .sub-link {
+        font-size: 17px;
+      }
+
+      .butterflies-row {
+        gap: 80px;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .top {
+        padding: 16px 20px 8px;
+      }
+
+      .logo {
+        font-size: 17px;
+        letter-spacing: 2px;
+      }
+
+      .menu-container {
+        padding: 12px 20px 0;
+      }
+
+      .menu-grid {
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        gap: 24px 36px;
+      }
+
+      .sub-list {
+        margin-top: 14px;
+      }
+
+      .butterflies-row {
+        gap: 48px;
+        padding-top: 24px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .menu-grid {
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      .flower-strip {
+        height: 110px;
+      }
     }
   </style>
 </head>
 <body>
 
   <div class="top">
-    <a href="menu.html" class="close-icon">×</a>
+    <a href="index.html" class="back-arrow" id="back-btn" title="Back" aria-label="Back">←</a>
     <h1 class="logo">KORENIEVA TAMARA</h1>
   </div>
 
-  <div class="content">
-    <h2 class="title" id="page-title">In Search of <span class="accent">Color</span>...</h2>
-    
-    <p class="quote" id="page-quote">
-      “Color is an entire region of the electromagnetic spectrum, while a specific color corresponds to a single wavelength within that spectrum, measurable with a monochromator.”
-    </p>
-    <p class="author" id="page-author">B. Jenichen</p>
-    
-    <p class="personal" id="page-personal">But to me, color remains an unfathomable mystery...</p>
+  <main class="menu-container">
+    <div class="menu-grid">
 
-    <div class="gallery">
-      <img src="color-green.jpg" alt="Green" class="img1" onclick="openLightbox(this)">
-      <img src="color-red.jpg" alt="Red" class="img2" onclick="openLightbox(this)">
-      <img src="color-yellow.jpg" alt="Yellow" class="img3" onclick="openLightbox(this)">
-      <img src="color-leaves.jpg" alt="Leaves" class="img4" onclick="openLightbox(this)">
-      <img src="color-tall.jpg" alt="Tall" class="img5" onclick="openLightbox(this)">
+      <!-- About -->
+      <div class="menu-col">
+        <a href="about.html" class="menu-heading" id="m-about">About</a>
+      </div>
+
+      <!-- Artistic Series -->
+      <div class="menu-col">
+        <a href="artistic-series.html" class="menu-heading" id="m-artistic">Artistic Series</a>
+        <div class="sub-list">
+          <a href="out-of-darkness.html" class="sub-link" id="s-darkness">Out of Darkness</a>
+          <a href="Colors.html" class="sub-link" id="s-colors">Searching for Colors…</a>
+          <a href="photo-watercolors.html" class="sub-link" id="s-watercolors">Photo-Watercolors</a>
+          <a href="collages.html" class="sub-link" id="s-collages">Collages</a>
+        </div>
+      </div>
+
+      <!-- Macro -->
+      <div class="menu-col">
+        <a href="macro.html" class="menu-heading" id="m-macro">Macro</a>
+      </div>
+
+      <!-- Photography -->
+      <div class="menu-col">
+        <a href="photography.html" class="menu-heading" id="m-photo">Photography</a>
+        <div class="sub-list">
+          <a href="passing-by.html" class="sub-link" id="s-passing">Passing By…</a>
+          <a href="rural-life.html" class="sub-link" id="s-rural">Rural Life</a>
+          <a href="sviatohirsk.html" class="sub-link" id="s-sviatohirsk">Sviatohirsk, Ukraine - Before 2022</a>
+          <a href="mrs-hannusia.html" class="sub-link" id="s-hannusia">Mrs. Hannusia</a>
+        </div>
+      </div>
+
+      <!-- Video -->
+      <div class="menu-col">
+        <a href="video.html" class="menu-heading" id="m-video">Video</a>
+      </div>
+
+      <!-- Exhibitions -->
+      <div class="menu-col">
+        <a href="#exhibitions" class="menu-heading is-placeholder" id="m-exhibitions">Exhibitions</a>
+      </div>
+
+      <!-- Contact -->
+      <div class="menu-col">
+        <a href="contact.html" class="menu-heading" id="m-contact">Contact</a>
+      </div>
+
     </div>
-  </div>
 
-  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
-    <a href="#" class="lightbox-close" onclick="closeLightbox(); return false;">×</a>
-    <img id="lightbox-img" src="" alt="">
+    <!-- Метелики в одну стрічку нижче, ближче до квітів -->
+    <div class="butterflies-row" aria-hidden="true">
+      <div class="butterfly-wrap b1">
+        <div class="butterfly-wings">
+          <svg viewBox="0 0 64 52" xmlns="http://www.w3.org/2000/svg">
+            <path d="M32 24 C22 6, 4 6, 8 24 C10 32, 22 30, 32 26 Z" fill="#b84db8"/>
+            <path d="M32 26 C20 30, 10 42, 18 47 C24 50, 30 38, 32 28 Z" fill="#9a379c"/>
+            <path d="M32 24 C42 6, 60 6, 56 24 C54 32, 42 30, 32 26 Z" fill="#b84db8"/>
+            <path d="M32 26 C44 30, 54 42, 46 47 C40 50, 34 38, 32 28 Z" fill="#9a379c"/>
+            <ellipse cx="32" cy="27" rx="2" ry="11" fill="#2f2f2f"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="butterfly-wrap b2">
+        <div class="butterfly-wings">
+          <svg viewBox="0 0 64 52" xmlns="http://www.w3.org/2000/svg">
+            <path d="M32 24 C22 6, 4 6, 8 24 C10 32, 22 30, 32 26 Z" fill="#f2c419"/>
+            <path d="M32 26 C20 30, 10 42, 18 47 C24 50, 30 38, 32 28 Z" fill="#d9a70b"/>
+            <path d="M32 24 C42 6, 60 6, 56 24 C54 32, 42 30, 32 26 Z" fill="#f2c419"/>
+            <path d="M32 26 C44 30, 54 42, 46 47 C40 50, 34 38, 32 28 Z" fill="#d9a70b"/>
+            <ellipse cx="32" cy="27" rx="2" ry="11" fill="#2f2f2f"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="butterfly-wrap b3">
+        <div class="butterfly-wings">
+          <svg viewBox="0 0 64 52" xmlns="http://www.w3.org/2000/svg">
+            <path d="M32 24 C22 6, 4 6, 8 24 C10 32, 22 30, 32 26 Z" fill="#63a838"/>
+            <path d="M32 26 C20 30, 10 42, 18 47 C24 50, 30 38, 32 28 Z" fill="#4b8926"/>
+            <path d="M32 24 C42 6, 60 6, 56 24 C54 32, 42 30, 32 26 Z" fill="#63a838"/>
+            <path d="M32 26 C44 30, 54 42, 46 47 C40 50, 34 38, 32 28 Z" fill="#4b8926"/>
+            <ellipse cx="32" cy="27" rx="2" ry="11" fill="#2f2f2f"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="flower-strip">
+    <img id="menu-bg-img" src="menu-bg.jpg" alt="Flowers">
   </div>
 
   <script>
-    // ===== Мова =====
+    const bgImg = document.getElementById('menu-bg-img');
+    bgImg.addEventListener('error', function () {
+      if (!this.dataset.triedSubfolder) {
+        this.dataset.triedSubfolder = '1';
+        this.src = 'images/menu-bg.jpg';
+      }
+    });
+
     const savedLang = localStorage.getItem('siteLang') || 'en';
     document.documentElement.lang = savedLang;
 
     if (savedLang === 'uk') {
-      document.title = 'У пошуках кольору… — Korenieva Tamara';
-      document.getElementById('page-title').innerHTML = 'У пошуках <span class="accent">кольору</span>…';
-      document.getElementById('page-quote').textContent = '«Колір — це ціла область електромагнітного спектра, тоді як конкретний колір відповідає одній довжині хвилі в межах цього спектра, яку можна виміряти за допомогою монохроматора».';
-      document.getElementById('page-author').textContent = 'Б. Єніхен';
-      document.getElementById('page-personal').textContent = 'Але для мене колір і досі залишається незбагненною таємницею…';
+      document.title = 'Меню — Korenieva Tamara';
+      document.getElementById('back-btn').setAttribute('title', 'Назад');
+      document.getElementById('back-btn').setAttribute('aria-label', 'Назад');
+
+      document.getElementById('m-about').textContent = 'Про мене';
+
+      document.getElementById('m-artistic').textContent = 'Художні серії';
+      document.getElementById('s-darkness').textContent = 'Із темряви';
+      document.getElementById('s-colors').textContent = 'У пошуках кольору…';
+      document.getElementById('s-watercolors').textContent = 'Фото-акварелі';
+      document.getElementById('s-collages').textContent = 'Колажі';
+
+      document.getElementById('m-macro').textContent = 'Макро';
+
+      document.getElementById('m-photo').textContent = 'Фотографія';
+      document.getElementById('s-passing').textContent = 'Повз…';
+      document.getElementById('s-rural').textContent = 'Сільське життя';
+      document.getElementById('s-sviatohirsk').textContent = 'Святогірськ, Україна — До 2022 року';
+      document.getElementById('s-hannusia').textContent = 'Пані Ганнуся';
+
+      document.getElementById('m-video').textContent = 'Відео';
+      document.getElementById('m-exhibitions').textContent = 'Виставки';
+      document.getElementById('m-contact').textContent = 'Контакти';
     }
 
-    // ===== Lightbox =====
-    function openLightbox(img) {
-      document.getElementById('lightbox-img').src = img.src;
-      document.getElementById('lightbox').classList.add('active');
-    }
-
-    function closeLightbox() {
-      document.getElementById('lightbox').classList.remove('active');
-    }
+    document.getElementById('m-exhibitions').addEventListener('click', function (e) {
+      e.preventDefault();
+    });
   </script>
 
 </body>
