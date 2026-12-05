@@ -29,7 +29,7 @@
     }
 
     .back-arrow {
-      font-size: 28px;
+      font-size: 30px;
       text-decoration: none;
       color: #2f2f2f;
       line-height: 1;
@@ -43,8 +43,8 @@
     }
 
     .logo {
-      font-size: 21px;
-      letter-spacing: 3px;
+      font-size: 22px;
+      letter-spacing: 3.5px;
       color: #4f6224;
       margin: 0;
       font-weight: 600;
@@ -52,33 +52,33 @@
 
     .menu-container {
       width: 100%;
-      max-width: 1360px;
-      margin: 18px auto 12px;
-      padding: 0 32px;
+      max-width: 1380px;
+      margin: 22px auto 10px;
+      padding: 0 36px;
       position: relative;
     }
 
+    /* Рівна сітка колонок, щоб нічого не злипалося і не стрибало */
     .menu-grid {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 14px;
+      display: grid;
+      grid-template-columns: auto minmax(170px, 1.15fr) auto minmax(210px, 1.45fr) auto auto auto;
+      align-items: start;
+      column-gap: 34px;
+      row-gap: 16px;
       width: 100%;
     }
 
     .menu-col {
       display: flex;
       flex-direction: column;
-      flex: 0 1 auto;
     }
 
     .menu-heading {
-      font-size: 23px;
+      font-size: 26px;
       font-weight: 500;
       color: #222222;
       text-decoration: none;
       line-height: 1.25;
-      margin-bottom: 12px;
       white-space: nowrap;
       transition: color 0.2s ease;
     }
@@ -87,10 +87,12 @@
       color: #4f6224;
     }
 
+    /* Підменю трохи нижче від заголовка */
     .sub-list {
       display: flex;
       flex-direction: column;
-      gap: 11px;
+      gap: 12px;
+      margin-top: 22px;
     }
 
     .sub-link {
@@ -98,7 +100,7 @@
       font-weight: 400;
       color: #657933;
       text-decoration: none;
-      line-height: 1.3;
+      line-height: 1.35;
       transition: color 0.2s ease;
     }
 
@@ -112,39 +114,31 @@
       cursor: default;
     }
 
-    /* Анімовані метелики */
-    .butterflies-stage {
-      position: relative;
-      width: 100%;
-      height: 86px;
-      margin-top: 8px;
+    /* Метелики нижче, всі в одній горизонтальній стрічці */
+    .butterflies-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 110px;
+      margin-top: 52px;
+      margin-bottom: 12px;
+      min-height: 54px;
       pointer-events: none;
     }
 
     .butterfly-wrap {
-      position: absolute;
-      top: 16px;
-      animation: drift 9s ease-in-out infinite;
-    }
-
-    .butterfly-wrap.b1 {
-      left: 34%;
-      animation-duration: 8.5s;
-      animation-delay: 0s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      animation: drift-line 8s ease-in-out infinite;
     }
 
     .butterfly-wrap.b2 {
-      left: 50%;
-      top: 8px;
-      animation-duration: 10.5s;
-      animation-delay: -3s;
+      animation-delay: -2.5s;
     }
 
     .butterfly-wrap.b3 {
-      left: 65%;
-      top: 22px;
-      animation-duration: 9.5s;
-      animation-delay: -6s;
+      animation-delay: -5s;
     }
 
     .butterfly-wings {
@@ -162,39 +156,33 @@
     }
 
     .butterfly-wings svg {
-      width: 34px;
-      height: 28px;
+      width: 40px;
+      height: 32px;
       display: block;
-      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.12));
+      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.14));
     }
 
     @keyframes flap {
       0% {
-        transform: scaleX(1) rotate(-4deg);
+        transform: scaleX(1) rotate(-3deg);
       }
       100% {
-        transform: scaleX(0.35) rotate(5deg);
+        transform: scaleX(0.32) rotate(4deg);
       }
     }
 
-    @keyframes drift {
+    @keyframes drift-line {
       0%, 100% {
-        transform: translate(0px, 0px) rotate(-4deg);
-      }
-      25% {
-        transform: translate(18px, -12px) rotate(5deg);
+        transform: translateX(0px);
       }
       50% {
-        transform: translate(4px, 6px) rotate(-2deg);
-      }
-      75% {
-        transform: translate(-16px, -8px) rotate(-6deg);
+        transform: translateX(14px);
       }
     }
 
     .flower-strip {
       width: 100%;
-      height: 145px;
+      height: 150px;
       background-color: #e6e0c8;
       overflow: hidden;
     }
@@ -206,17 +194,26 @@
       display: block;
     }
 
-    @media (max-width: 1120px) {
+    @media (max-width: 1220px) {
+      .menu-grid {
+        column-gap: 20px;
+        grid-template-columns: auto minmax(140px, 1fr) auto minmax(175px, 1.3fr) auto auto auto;
+      }
+
       .menu-heading {
-        font-size: 20px;
+        font-size: 22px;
       }
 
       .sub-link {
         font-size: 16px;
       }
+
+      .butterflies-row {
+        gap: 75px;
+      }
     }
 
-    @media (max-width: 860px) {
+    @media (max-width: 900px) {
       .top {
         padding: 16px 20px 8px;
       }
@@ -231,15 +228,23 @@
       }
 
       .menu-grid {
-        flex-wrap: wrap;
-        gap: 22px 26px;
+        grid-template-columns: repeat(2, minmax(150px, 1fr));
+        gap: 24px;
+      }
+
+      .sub-list {
+        margin-top: 14px;
+      }
+
+      .butterflies-row {
+        gap: 48px;
+        margin-top: 32px;
       }
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 560px) {
       .menu-grid {
-        flex-direction: column;
-        gap: 18px;
+        grid-template-columns: 1fr;
       }
 
       .flower-strip {
@@ -307,8 +312,8 @@
 
     </div>
 
-    <!-- Анімовані метелики -->
-    <div class="butterflies-stage" aria-hidden="true">
+    <!-- Метелики в одну рівну стрічку нижче -->
+    <div class="butterflies-row" aria-hidden="true">
       <div class="butterfly-wrap b1">
         <div class="butterfly-wings">
           <svg viewBox="0 0 64 52" xmlns="http://www.w3.org/2000/svg">
