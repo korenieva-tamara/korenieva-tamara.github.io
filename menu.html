@@ -5,343 +5,304 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Menu — Korenieva Tamara</title>
   <style>
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      height: 100vh;
-      overflow: hidden;
-      background: #ffffff;
-      position: relative;
-    }
-
-    .flowers {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 100%;
-      height: 28vh;
-      object-fit: cover;
-      object-position: center;
-      z-index: 1;
-      display: block;
-    }
-
-    .top {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 20;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 24px 40px;
-    }
-
-    .close-icon {
-      font-size: 26px;
-      text-decoration: none;
-      color: #333;
-      line-height: 1;
-    }
-
-    .close-icon:hover {
-      color: #6b7c3a;
-    }
-
-    .logo {
-      font-size: 20px;
-      letter-spacing: 3px;
-      color: #6b7c3a;
-      margin: 0;
-      font-weight: normal;
-    }
-
-    .menu-wrapper {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 10;
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
-      padding-top: 140px;
+    * {
       box-sizing: border-box;
     }
 
-    .menu {
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #ffffff;
+      color: #2f2f2f;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 48px 10px;
+    }
+
+    .back-arrow {
+      font-size: 30px;
+      text-decoration: none;
+      color: #2f2f2f;
+      line-height: 1;
+      padding: 4px 8px;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    .back-arrow:hover {
+      color: #4f6224;
+      transform: translateX(-3px);
+    }
+
+    .logo {
+      font-size: 22px;
+      letter-spacing: 3.5px;
+      color: #4f6224;
+      margin: 0;
+      font-weight: 600;
+    }
+
+    .menu-container {
+      max-width: 1240px;
+      width: 100%;
+      margin: 28px auto 24px;
+      padding: 0 48px;
+    }
+
+    .menu-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 32px 28px;
+    }
+
+    .menu-col {
+      display: flex;
+      flex-direction: column;
+      min-width: 130px;
+    }
+
+    .menu-heading {
+      font-size: 27px;
+      font-weight: 500;
+      color: #222222;
+      text-decoration: none;
+      line-height: 1.3;
+      margin-bottom: 14px;
+      transition: color 0.2s ease;
+    }
+
+    .menu-heading:hover {
+      color: #4f6224;
+    }
+
+    .sub-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .sub-link {
+      font-size: 20px;
+      font-weight: 400;
+      color: #657933;
+      text-decoration: none;
+      line-height: 1.35;
+      transition: color 0.2s ease;
+    }
+
+    .sub-link:hover {
+      color: #2f2f2f;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .menu-heading.is-placeholder,
+    .sub-link.is-placeholder {
+      cursor: default;
+    }
+
+    .accents {
       display: flex;
       justify-content: center;
-      align-items: flex-start;
-      gap: 42px;
-      flex-wrap: nowrap;
-      text-align: center;
+      align-items: center;
+      gap: 36px;
+      margin: 26px 0 22px;
     }
 
-    .menu-item {
-      min-width: 110px;
-    }
-
-    .menu-item > a {
-      display: block;
-      text-decoration: none;
-      color: #333;
-      font-size: 19px;
-      letter-spacing: 0.5px;
-      margin-bottom: 13px;
-      transition: color 0.2s;
-    }
-
-    .menu-item > a:hover {
-      color: #6b7c3a;
-    }
-
-    .submenu a {
-      display: block;
-      text-decoration: none;
-      color: #6b7c3a;
-      font-size: 15.5px;
-      margin-bottom: 8px;
-      transition: color 0.2s;
-    }
-
-    .submenu a:hover {
-      color: #333;
-    }
-
-    /* ===== ТРИ МЕТЕЛИКИ ===== */
-    .butterflies {
-      position: absolute;
-      bottom: 35vh;
-      left: 50%;
-      transform: translateX(-50%);
+    .accent-group {
       display: flex;
-      gap: 48px;
-      z-index: 15;
-      pointer-events: none;
+      gap: 3px;
     }
 
-    .bf {
-      width: 28px;
-      height: 24px;
-      position: relative;
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
     }
 
-    .bf .wing {
-      position: absolute;
-      width: 13px;
-      height: 16px;
-      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    .dot.purple {
+      background-color: #b252b8;
     }
 
-    .bf .wing.left {
-      left: 1px;
-      transform-origin: right center;
-      animation: flapLeft 0.4s ease-in-out infinite alternate;
+    .dot.yellow {
+      background-color: #f0c419;
     }
 
-    .bf .wing.right {
-      right: 1px;
-      transform-origin: left center;
-      animation: flapRight 0.4s ease-in-out infinite alternate;
+    .dot.green {
+      background-color: #5ea336;
     }
 
-    .bf .body {
-      position: absolute;
-      left: 50%;
-      top: 4px;
-      width: 3px;
-      height: 13px;
-      background: #333;
-      border-radius: 2px;
-      transform: translateX(-50%);
-      z-index: 2;
+    .flower-strip {
+      width: 100%;
+      height: 150px;
+      background-color: #e6e0c8;
+      overflow: hidden;
     }
 
-    .bf.purple .wing {
-      background: linear-gradient(135deg, #c44dff, #9b59b6);
-    }
-    .bf.yellow .wing {
-      background: linear-gradient(135deg, #ffd700, #f1c40f);
-    }
-    .bf.green .wing {
-      background: linear-gradient(135deg, #6b7c3a, #8bc34a);
-    }
-
-    @keyframes flapLeft {
-      from { transform: rotateY(0deg) scaleX(1); }
-      to   { transform: rotateY(55deg) scaleX(0.8); }
-    }
-
-    @keyframes flapRight {
-      from { transform: rotateY(0deg) scaleX(1); }
-      to   { transform: rotateY(-55deg) scaleX(0.8); }
+    .flower-strip img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     @media (max-width: 900px) {
-      .menu {
-        flex-wrap: wrap;
-        gap: 28px;
+      .top {
+        padding: 18px 24px 8px;
       }
-      .menu-wrapper {
-        padding-top: 130px;
+
+      .logo {
+        font-size: 18px;
+        letter-spacing: 2.5px;
       }
-      .butterflies {
-        gap: 36px;
-        bottom: 28vh;
+
+      .menu-container {
+        padding: 0 24px;
       }
-      .flowers {
-        height: 24vh;
+
+      .menu-heading {
+        font-size: 23px;
+      }
+
+      .sub-link {
+        font-size: 18px;
       }
     }
 
     @media (max-width: 600px) {
-      .top {
-        padding: 18px 20px;
+      .menu-grid {
+        flex-direction: column;
+        gap: 24px;
       }
-      .menu-wrapper {
-        padding-top: 115px;
-        padding-left: 14px;
-        padding-right: 14px;
-      }
-      .menu-item > a {
-        font-size: 17px;
-      }
-      .butterflies {
-        gap: 28px;
-        bottom: 25vh;
-        transform: translateX(-50%) scale(0.9);
-      }
-      .flowers {
-        height: 22vh;
+
+      .flower-strip {
+        height: 110px;
       }
     }
   </style>
 </head>
 <body>
 
-  <img src="menu-bg.jpg" alt="" class="flowers">
-
   <div class="top">
-    <a href="index.html" class="close-icon">×</a>
+    <a href="index.html" class="back-arrow" id="back-btn" title="Back" aria-label="Back">←</a>
     <h1 class="logo">KORENIEVA TAMARA</h1>
   </div>
 
-  <div class="menu-wrapper">
-    <div class="menu">
+  <main class="menu-container">
+    <div class="menu-grid">
 
-      <div class="menu-item">
-        <a href="about.html" data-i18n="about">About</a>
+      <!-- About -->
+      <div class="menu-col">
+        <a href="about.html" class="menu-heading" id="m-about">About</a>
       </div>
 
-      <div class="menu-item">
-        <a href="#" data-i18n="artistic">Artistic Series</a>
-        <div class="submenu">
-          <a href="out-of-darkness.html" data-i18n="out-of-darkness">Out of Darkness</a>
-          <a href="colors.html" data-i18n="colors">Searching for Colors…</a>
-          <a href="photo-watercolors.html" data-i18n="photo-watercolors">Photo-Watercolors</a>
-          <a href="collages.html" data-i18n="collages">Collages</a>
+      <!-- Artistic Series -->
+      <div class="menu-col">
+        <a href="artistic-series.html" class="menu-heading" id="m-artistic">Artistic Series</a>
+        <div class="sub-list">
+          <a href="out-of-darkness.html" class="sub-link" id="s-darkness">Out of Darkness</a>
+          <a href="searching-for-colors.html" class="sub-link" id="s-colors">Searching for Colors…</a>
+          <a href="photo-watercolors.html" class="sub-link" id="s-watercolors">Photo-Watercolors</a>
+          <a href="collages.html" class="sub-link" id="s-collages">Collages</a>
         </div>
       </div>
 
-      <div class="menu-item">
-        <a href="macro.html" data-i18n="macro">Macro</a>
+      <!-- Macro -->
+      <div class="menu-col">
+        <a href="macro.html" class="menu-heading" id="m-macro">Macro</a>
       </div>
 
-      <div class="menu-item">
-        <a href="#" data-i18n="photography">Photography</a>
-        <div class="submenu">
-          <a href="passing-by.html" data-i18n="passing-by">Passing By…</a>
-          <a href="rural-life.html" data-i18n="rural-life">Rural Life</a>
-          <a href="sviatohirsk.html" data-i18n="sviatohirsk">Sviatohirsk, Ukraine — Before 2022</a>
-          <a href="mrs-hannusia.html" data-i18n="mrs-hannusia">Mrs. Hannusia</a>
+      <!-- Photography -->
+      <div class="menu-col">
+        <a href="photography.html" class="menu-heading" id="m-photo">Photography</a>
+        <div class="sub-list">
+          <a href="passing-by.html" class="sub-link" id="s-passing">Passing By…</a>
+          <a href="rural-life.html" class="sub-link" id="s-rural">Rural Life</a>
+          <a href="sviatohirsk.html" class="sub-link" id="s-sviatohirsk">Sviatohirsk, Ukraine - Before 2022</a>
+          <a href="mrs-hannusia.html" class="sub-link" id="s-hannusia">Mrs. Hannusia</a>
         </div>
       </div>
 
-      <div class="menu-item">
-        <a href="video.html" data-i18n="video">Video</a>
+      <!-- Video -->
+      <div class="menu-col">
+        <a href="video.html" class="menu-heading" id="m-video">Video</a>
       </div>
 
-      <div class="menu-item">
-        <a href="contact.html" data-i18n="contact">Contact</a>
+      <!-- Exhibitions -->
+      <div class="menu-col">
+        <a href="#exhibitions" class="menu-heading is-placeholder" id="m-exhibitions">Exhibitions</a>
+      </div>
+
+      <!-- Contact -->
+      <div class="menu-col">
+        <a href="contact.html" class="menu-heading" id="m-contact">Contact</a>
       </div>
 
     </div>
-  </div>
 
-  <!-- Три маленькі метелики -->
-  <div class="butterflies">
-    <div class="bf purple">
-      <div class="wing left"></div>
-      <div class="wing right"></div>
-      <div class="body"></div>
+    <div class="accents" aria-hidden="true">
+      <span class="accent-group">
+        <span class="dot purple"></span>
+        <span class="dot purple"></span>
+      </span>
+      <span class="accent-group">
+        <span class="dot yellow"></span>
+        <span class="dot yellow"></span>
+      </span>
+      <span class="accent-group">
+        <span class="dot green"></span>
+        <span class="dot green"></span>
+      </span>
     </div>
-    <div class="bf yellow">
-      <div class="wing left"></div>
-      <div class="wing right"></div>
-      <div class="body"></div>
-    </div>
-    <div class="bf green">
-      <div class="wing left"></div>
-      <div class="wing right"></div>
-      <div class="body"></div>
-    </div>
+  </main>
+
+  <div class="flower-strip">
+    <img src="images/menu-flowers.jpg" alt="Flowers">
   </div>
 
   <script>
-    const translations = {
-      en: {
-        about: "About",
-        artistic: "Artistic Series",
-        "out-of-darkness": "Out of Darkness",
-        colors: "Searching for Colors…",
-        "photo-watercolors": "Photo-Watercolors",
-        collages: "Collages",
-        macro: "Macro",
-        photography: "Photography",
-        "passing-by": "Passing By…",
-        "rural-life": "Rural Life",
-        sviatohirsk: "Sviatohirsk, Ukraine — Before 2022",
-        "mrs-hannusia": "Mrs. Hannusia",
-        video: "Video",
-        contact: "Contact"
-      },
-      uk: {
-        about: "Про мене",
-        artistic: "Художні серії",
-        "out-of-darkness": "З темряви",
-        colors: "У пошуках кольорів…",
-        "photo-watercolors": "Фотоакварелі",
-        collages: "Колажі",
-        macro: "Макро",
-        photography: "Фотографія",
-        "passing-by": "Проходячи повз…",
-        "rural-life": "В селі…",
-        sviatohirsk: "Святогірськ, Україна — до 2022",
-        "mrs-hannusia": "Пані Ганнуся",
-        video: "Відео",
-        contact: "Контакти"
-      }
-    };
+    const savedLang = localStorage.getItem('siteLang') || 'en';
+    document.documentElement.lang = savedLang;
 
-    const elements = document.querySelectorAll('[data-i18n]');
+    if (savedLang === 'uk') {
+      document.title = 'Меню — Korenieva Tamara';
+      document.getElementById('back-btn').setAttribute('title', 'Назад');
+      document.getElementById('back-btn').setAttribute('aria-label', 'Назад');
 
-    function setLanguage(lang) {
-      document.documentElement.lang = lang;
+      document.getElementById('m-about').textContent = 'Про мене';
 
-      elements.forEach(el => {
-        const key = el.dataset.i18n;
-        if (translations[lang] && translations[lang][key]) {
-          el.textContent = translations[lang][key];
-        }
-      });
+      document.getElementById('m-artistic').textContent = 'Художні серії';
+      document.getElementById('s-darkness').textContent = 'Із темряви';
+      document.getElementById('s-colors').textContent = 'У пошуках кольору…';
+      document.getElementById('s-watercolors').textContent = 'Фото-акварелі';
+      document.getElementById('s-collages').textContent = 'Колажі';
+
+      document.getElementById('m-macro').textContent = 'Макро';
+
+      document.getElementById('m-photo').textContent = 'Фотографія';
+      document.getElementById('s-passing').textContent = 'Повз…';
+      document.getElementById('s-rural').textContent = 'Сільське життя';
+      document.getElementById('s-sviatohirsk').textContent = 'Святогірськ, Україна — До 2022 року';
+      document.getElementById('s-hannusia').textContent = 'Пані Ганнуся';
+
+      document.getElementById('m-video').textContent = 'Відео';
+      document.getElementById('m-exhibitions').textContent = 'Виставки';
+      document.getElementById('m-contact').textContent = 'Контакти';
     }
 
-    // Беремо мову, яку людина вибрала на головній
-    const savedLang = localStorage.getItem('siteLang') || 'en';
-    setLanguage(savedLang);
+    document.getElementById('m-exhibitions').addEventListener('click', function (e) {
+      e.preventDefault();
+    });
   </script>
 
 </body>
