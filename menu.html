@@ -18,17 +18,18 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      overflow-x: hidden;
     }
 
     .top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 24px 48px 10px;
+      padding: 20px 36px 8px;
     }
 
     .back-arrow {
-      font-size: 30px;
+      font-size: 28px;
       text-decoration: none;
       color: #2f2f2f;
       line-height: 1;
@@ -42,41 +43,43 @@
     }
 
     .logo {
-      font-size: 22px;
-      letter-spacing: 3.5px;
+      font-size: 21px;
+      letter-spacing: 3px;
       color: #4f6224;
       margin: 0;
       font-weight: 600;
     }
 
     .menu-container {
-      max-width: 1240px;
       width: 100%;
-      margin: 28px auto 24px;
-      padding: 0 48px;
+      max-width: 1360px;
+      margin: 18px auto 12px;
+      padding: 0 32px;
+      position: relative;
     }
 
     .menu-grid {
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 32px 28px;
+      gap: 14px;
+      width: 100%;
     }
 
     .menu-col {
       display: flex;
       flex-direction: column;
-      min-width: 130px;
+      flex: 0 1 auto;
     }
 
     .menu-heading {
-      font-size: 27px;
+      font-size: 23px;
       font-weight: 500;
       color: #222222;
       text-decoration: none;
-      line-height: 1.3;
-      margin-bottom: 14px;
+      line-height: 1.25;
+      margin-bottom: 12px;
+      white-space: nowrap;
       transition: color 0.2s ease;
     }
 
@@ -87,64 +90,111 @@
     .sub-list {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 11px;
     }
 
     .sub-link {
-      font-size: 20px;
+      font-size: 18px;
       font-weight: 400;
       color: #657933;
       text-decoration: none;
-      line-height: 1.35;
+      line-height: 1.3;
       transition: color 0.2s ease;
     }
 
     .sub-link:hover {
       color: #2f2f2f;
       text-decoration: underline;
-      text-underline-offset: 4px;
+      text-underline-offset: 3px;
     }
 
-    .menu-heading.is-placeholder,
-    .sub-link.is-placeholder {
+    .menu-heading.is-placeholder {
       cursor: default;
     }
 
-    .accents {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 36px;
-      margin: 26px 0 22px;
+    /* Анімовані метелики */
+    .butterflies-stage {
+      position: relative;
+      width: 100%;
+      height: 86px;
+      margin-top: 8px;
+      pointer-events: none;
     }
 
-    .accent-group {
-      display: flex;
-      gap: 3px;
+    .butterfly-wrap {
+      position: absolute;
+      top: 16px;
+      animation: drift 9s ease-in-out infinite;
     }
 
-    .dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
+    .butterfly-wrap.b1 {
+      left: 34%;
+      animation-duration: 8.5s;
+      animation-delay: 0s;
+    }
+
+    .butterfly-wrap.b2 {
+      left: 50%;
+      top: 8px;
+      animation-duration: 10.5s;
+      animation-delay: -3s;
+    }
+
+    .butterfly-wrap.b3 {
+      left: 65%;
+      top: 22px;
+      animation-duration: 9.5s;
+      animation-delay: -6s;
+    }
+
+    .butterfly-wings {
       display: inline-block;
+      transform-origin: center;
+      animation: flap 0.55s ease-in-out infinite alternate;
     }
 
-    .dot.purple {
-      background-color: #b252b8;
+    .butterfly-wrap.b2 .butterfly-wings {
+      animation-duration: 0.48s;
     }
 
-    .dot.yellow {
-      background-color: #f0c419;
+    .butterfly-wrap.b3 .butterfly-wings {
+      animation-duration: 0.62s;
     }
 
-    .dot.green {
-      background-color: #5ea336;
+    .butterfly-wings svg {
+      width: 34px;
+      height: 28px;
+      display: block;
+      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.12));
+    }
+
+    @keyframes flap {
+      0% {
+        transform: scaleX(1) rotate(-4deg);
+      }
+      100% {
+        transform: scaleX(0.35) rotate(5deg);
+      }
+    }
+
+    @keyframes drift {
+      0%, 100% {
+        transform: translate(0px, 0px) rotate(-4deg);
+      }
+      25% {
+        transform: translate(18px, -12px) rotate(5deg);
+      }
+      50% {
+        transform: translate(4px, 6px) rotate(-2deg);
+      }
+      75% {
+        transform: translate(-16px, -8px) rotate(-6deg);
+      }
     }
 
     .flower-strip {
       width: 100%;
-      height: 150px;
+      height: 145px;
       background-color: #e6e0c8;
       overflow: hidden;
     }
@@ -156,33 +206,40 @@
       display: block;
     }
 
-    @media (max-width: 900px) {
-      .top {
-        padding: 18px 24px 8px;
-      }
-
-      .logo {
-        font-size: 18px;
-        letter-spacing: 2.5px;
-      }
-
-      .menu-container {
-        padding: 0 24px;
-      }
-
+    @media (max-width: 1120px) {
       .menu-heading {
-        font-size: 23px;
+        font-size: 20px;
       }
 
       .sub-link {
-        font-size: 18px;
+        font-size: 16px;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .top {
+        padding: 16px 20px 8px;
+      }
+
+      .logo {
+        font-size: 17px;
+        letter-spacing: 2px;
+      }
+
+      .menu-container {
+        padding: 0 20px;
+      }
+
+      .menu-grid {
+        flex-wrap: wrap;
+        gap: 22px 26px;
       }
     }
 
     @media (max-width: 600px) {
       .menu-grid {
         flex-direction: column;
-        gap: 24px;
+        gap: 18px;
       }
 
       .flower-strip {
@@ -250,27 +307,59 @@
 
     </div>
 
-    <div class="accents" aria-hidden="true">
-      <span class="accent-group">
-        <span class="dot purple"></span>
-        <span class="dot purple"></span>
-      </span>
-      <span class="accent-group">
-        <span class="dot yellow"></span>
-        <span class="dot yellow"></span>
-      </span>
-      <span class="accent-group">
-        <span class="dot green"></span>
-        <span class="dot green"></span>
-      </span>
+    <!-- Анімовані метелики -->
+    <div class="butterflies-stage" aria-hidden="true">
+      <div class="butterfly-wrap b1">
+        <div class="butterfly-wings">
+          <svg viewBox="0 0 64 52" xmlns="http://www.w3.org/2000/svg">
+            <path d="M32 24 C22 6, 4 6, 8 24 C10 32, 22 30, 32 26 Z" fill="#b84db8"/>
+            <path d="M32 26 C20 30, 10 42, 18 47 C24 50, 30 38, 32 28 Z" fill="#9a379c"/>
+            <path d="M32 24 C42 6, 60 6, 56 24 C54 32, 42 30, 32 26 Z" fill="#b84db8"/>
+            <path d="M32 26 C44 30, 54 42, 46 47 C40 50, 34 38, 32 28 Z" fill="#9a379c"/>
+            <ellipse cx="32" cy="27" rx="2" ry="11" fill="#2f2f2f"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="butterfly-wrap b2">
+        <div class="butterfly-wings">
+          <svg viewBox="0 0 64 52" xmlns="http://www.w3.org/2000/svg">
+            <path d="M32 24 C22 6, 4 6, 8 24 C10 32, 22 30, 32 26 Z" fill="#f2c419"/>
+            <path d="M32 26 C20 30, 10 42, 18 47 C24 50, 30 38, 32 28 Z" fill="#d9a70b"/>
+            <path d="M32 24 C42 6, 60 6, 56 24 C54 32, 42 30, 32 26 Z" fill="#f2c419"/>
+            <path d="M32 26 C44 30, 54 42, 46 47 C40 50, 34 38, 32 28 Z" fill="#d9a70b"/>
+            <ellipse cx="32" cy="27" rx="2" ry="11" fill="#2f2f2f"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="butterfly-wrap b3">
+        <div class="butterfly-wings">
+          <svg viewBox="0 0 64 52" xmlns="http://www.w3.org/2000/svg">
+            <path d="M32 24 C22 6, 4 6, 8 24 C10 32, 22 30, 32 26 Z" fill="#63a838"/>
+            <path d="M32 26 C20 30, 10 42, 18 47 C24 50, 30 38, 32 28 Z" fill="#4b8926"/>
+            <path d="M32 24 C42 6, 60 6, 56 24 C54 32, 42 30, 32 26 Z" fill="#63a838"/>
+            <path d="M32 26 C44 30, 54 42, 46 47 C40 50, 34 38, 32 28 Z" fill="#4b8926"/>
+            <ellipse cx="32" cy="27" rx="2" ry="11" fill="#2f2f2f"/>
+          </svg>
+        </div>
+      </div>
     </div>
   </main>
 
   <div class="flower-strip">
-    <img src="images/menu-flowers.jpg" alt="Flowers">
+    <img id="menu-bg-img" src="menu-bg.jpg" alt="Flowers">
   </div>
 
   <script>
+    const bgImg = document.getElementById('menu-bg-img');
+    bgImg.addEventListener('error', function () {
+      if (!this.dataset.triedSubfolder) {
+        this.dataset.triedSubfolder = '1';
+        this.src = 'images/menu-bg.jpg';
+      }
+    });
+
     const savedLang = localStorage.getItem('siteLang') || 'en';
     document.documentElement.lang = savedLang;
 
