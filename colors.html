@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Menu — Korenieva Tamara</title>
+  <title>In Search of Color — Korenieva Tamara</title>
   <style>
     * {
       box-sizing: border-box;
@@ -13,20 +13,14 @@
       margin: 0;
       font-family: Arial, sans-serif;
       background-color: #ffffff;
-      color: #2f2f2f;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      overflow-x: hidden;
+      color: #333333;
     }
 
     .top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 22px 40px 10px;
-      flex-shrink: 0;
+      padding: 24px 40px 10px;
     }
 
     .back-arrow {
@@ -51,192 +45,111 @@
       font-weight: 600;
     }
 
-    .menu-container {
-      width: 100%;
-      max-width: 1440px;
-      margin: 0 auto;
-      padding: 16px 40px 0;
-      flex: 1 0 auto;
-      display: flex;
-      flex-direction: column;
+    .content {
+      max-width: 1200px;
+      margin: 36px auto 80px;
+      padding: 0 40px;
     }
 
-    /* Головне меню рівно по центру білого поля по вертикалі */
-    .menu-grid {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 20px;
-      width: 100%;
-      margin-top: auto;
-      margin-bottom: auto;
-    }
-
-    .menu-col {
-      display: flex;
-      flex-direction: column;
-      flex: 0 1 auto;
-    }
-
-    .menu-heading {
-      font-size: 29px;
+    .title {
+      font-size: 30px;
       font-weight: 500;
+      margin-bottom: 18px;
       color: #222222;
-      text-decoration: none;
-      line-height: 1.25;
-      white-space: nowrap;
-      transition: color 0.2s ease;
     }
 
-    .menu-heading:hover {
-      color: #4f6224;
+    .title .accent {
+      color: #b22222;
     }
 
-    .menu-heading.is-placeholder {
-      cursor: default;
-    }
-
-    /* Підменю трохи нижче від заголовка */
-    .sub-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-top: 24px;
-    }
-
-    .sub-link {
-      font-size: 19px;
-      font-weight: 400;
+    .quote {
+      font-size: 16px;
       color: #657933;
-      text-decoration: none;
-      line-height: 1.35;
-      transition: color 0.2s ease;
+      max-width: 660px;
+      line-height: 1.55;
+      margin: 0 0 8px;
     }
 
-    .sub-link:hover {
-      color: #2f2f2f;
-      text-decoration: underline;
-      text-underline-offset: 3px;
+    .author {
+      font-size: 14px;
+      color: #657933;
+      margin: 0 0 18px;
     }
 
-    /* Три метелики в одну горизонтальну стрічку над квітами */
-    .butterflies-row {
-      display: flex;
+    .personal {
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-size: 17px;
+      color: #c9a227;
+      margin: 0 0 38px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.15fr;
+      grid-template-rows: auto auto;
+      gap: 20px;
+    }
+
+    .gallery img {
+      width: 100%;
+      display: block;
+      cursor: pointer;
+      transition: opacity 0.25s ease;
+      object-fit: cover;
+    }
+
+    .gallery img:hover {
+      opacity: 0.9;
+    }
+
+    .img1 { grid-column: 1; grid-row: 1; aspect-ratio: 4 / 3; }
+    .img2 { grid-column: 2; grid-row: 1; aspect-ratio: 4 / 3; }
+    .img3 { grid-column: 1; grid-row: 2; aspect-ratio: 4 / 3; }
+    .img4 { grid-column: 2; grid-row: 2; aspect-ratio: 4 / 3; }
+    .img5 {
+      grid-column: 3;
+      grid-row: 1 / 3;
+      height: 100%;
+      max-height: 560px;
+      object-fit: cover;
+      align-self: start;
+    }
+
+    /* Повноекранний перегляд */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.92);
+      z-index: 1000;
       justify-content: center;
       align-items: center;
-      gap: 56px;
-      padding-top: 24px;
-      padding-bottom: 16px;
-      min-height: 60px;
-      pointer-events: none;
+      padding: 24px;
     }
 
-    .bf {
-      width: 34px;
-      height: 28px;
-      position: relative;
-      animation: drift-line 8s ease-in-out infinite;
+    .lightbox.active {
+      display: flex;
     }
 
-    .bf.yellow {
-      animation-delay: -2.5s;
+    .lightbox img {
+      max-width: 90%;
+      max-height: 90%;
+      object-fit: contain;
     }
 
-    .bf.green {
-      animation-delay: -5s;
-    }
-
-    .bf .wing {
+    .lightbox-close {
       position: absolute;
-      top: 3px;
-      width: 15px;
-      height: 19px;
-      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
-      box-shadow: 0 2px 3px rgba(0, 0, 0, 0.12);
+      top: 22px;
+      right: 34px;
+      color: #ffffff;
+      font-size: 38px;
+      line-height: 1;
+      cursor: pointer;
+      text-decoration: none;
     }
 
-    .bf .wing.left {
-      left: 2px;
-      transform-origin: right center;
-      animation: flapLeft 0.42s ease-in-out infinite alternate;
-    }
-
-    .bf .wing.right {
-      right: 2px;
-      transform-origin: left center;
-      animation: flapRight 0.42s ease-in-out infinite alternate;
-    }
-
-    .bf .body {
-      position: absolute;
-      left: 50%;
-      top: 6px;
-      width: 3px;
-      height: 14px;
-      background: #2f2f2f;
-      border-radius: 2px;
-      transform: translateX(-50%);
-      z-index: 2;
-    }
-
-    .bf.purple .wing {
-      background: linear-gradient(135deg, #c44dff, #9b59b6);
-    }
-
-    .bf.yellow .wing {
-      background: linear-gradient(135deg, #ffd700, #e6b800);
-    }
-
-    .bf.green .wing {
-      background: linear-gradient(135deg, #6b7c3a, #8bc34a);
-    }
-
-    @keyframes flapLeft {
-      from { transform: rotateY(0deg) scaleX(1); }
-      to   { transform: rotateY(55deg) scaleX(0.78); }
-    }
-
-    @keyframes flapRight {
-      from { transform: rotateY(0deg) scaleX(1); }
-      to   { transform: rotateY(-55deg) scaleX(0.78); }
-    }
-
-    @keyframes drift-line {
-      0%, 100% { transform: translateX(0px); }
-      50%      { transform: translateX(12px); }
-    }
-
-    .flower-strip {
-      width: 100%;
-      height: 155px;
-      background-color: #e6e0c8;
-      overflow: hidden;
-      flex-shrink: 0;
-    }
-
-    .flower-strip img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      display: block;
-    }
-
-    @media (max-width: 1280px) {
-      .menu-grid {
-        gap: 14px;
-      }
-
-      .menu-heading {
-        font-size: 24px;
-      }
-
-      .sub-link {
-        font-size: 17px;
-      }
-    }
-
-    @media (max-width: 960px) {
+    @media (max-width: 900px) {
       .top {
         padding: 18px 20px 8px;
       }
@@ -246,46 +159,37 @@
         letter-spacing: 2px;
       }
 
-      .menu-container {
-        padding: 12px 20px 0;
+      .content {
+        margin: 24px auto 60px;
+        padding: 0 20px;
       }
 
-      .menu-grid {
-        flex-wrap: wrap;
-        justify-content: flex-start;
-        gap: 24px 36px;
+      .gallery {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto;
       }
 
-      .sub-list {
-        margin-top: 14px;
-      }
-
-      .butterflies-row {
-        gap: 38px;
-        padding-top: 24px;
+      .img1 { grid-column: 1; grid-row: 1; }
+      .img2 { grid-column: 2; grid-row: 1; }
+      .img3 { grid-column: 1; grid-row: 2; }
+      .img4 { grid-column: 2; grid-row: 2; }
+      .img5 {
+        grid-column: 1 / -1;
+        grid-row: 3;
+        max-height: 480px;
       }
     }
 
-    @media (max-width: 600px) {
-      .top {
-        padding: 16px 18px 8px;
+    @media (max-width: 560px) {
+      .gallery {
+        grid-template-columns: 1fr;
       }
 
-      .menu-grid {
-        flex-direction: column;
-        gap: 18px;
-      }
-
-      .menu-heading {
-        font-size: 22px;
-      }
-
-      .butterflies-row {
-        gap: 28px;
-      }
-
-      .flower-strip {
-        height: 115px;
+      .img1, .img2, .img3, .img4, .img5 {
+        grid-column: 1;
+        grid-row: auto;
+        aspect-ratio: auto;
+        max-height: none;
       }
     }
   </style>
@@ -293,174 +197,61 @@
 <body>
 
   <div class="top">
-    <a href="index.html" class="back-arrow" id="back-btn" title="Back" aria-label="Back">←</a>
+    <a href="menu.html" class="back-arrow" id="back-btn" title="Back" aria-label="Back">←</a>
     <h1 class="logo">KORENIEVA TAMARA</h1>
   </div>
 
-  <main class="menu-container">
-    <div class="menu-grid">
+  <main class="content">
+    <h2 class="title" id="page-title">In Search of <span class="accent">Color</span>...</h2>
 
-      <!-- About -->
-      <div class="menu-col">
-        <a href="about.html" class="menu-heading" id="m-about">About</a>
-      </div>
+    <p class="quote" id="quote-text">
+      “Color is an entire region of the electromagnetic spectrum, while a specific color corresponds to a single wavelength within that spectrum, measurable with a monochromator.”
+    </p>
+    <p class="author" id="quote-author">B. Jenichen</p>
 
-      <!-- Artistic Series -->
-      <div class="menu-col">
-        <a href="artistic-series.html" class="menu-heading" id="m-artistic">Artistic Series</a>
-        <div class="sub-list">
-          <a href="out-of-darkness.html" class="sub-link" id="s-darkness">Out of Darkness</a>
-          <a href="colors.html" class="sub-link" id="s-colors">Searching for Colors…</a>
-          <a href="photo-watercolors.html" class="sub-link" id="s-watercolors">Photo-Watercolors</a>
-          <a href="collages.html" class="sub-link" id="s-collages">Collages</a>
-        </div>
-      </div>
+    <p class="personal" id="personal-note">But to me, color remains an unfathomable mystery...</p>
 
-      <!-- Macro -->
-      <div class="menu-col">
-        <a href="macro.html" class="menu-heading" id="m-macro">Macro</a>
-      </div>
-
-      <!-- Photography -->
-      <div class="menu-col">
-        <a href="photography.html" class="menu-heading" id="m-photo">Photography</a>
-        <div class="sub-list">
-          <a href="passing-by.html" class="sub-link" id="s-passing">Passing By…</a>
-          <a href="rural-life.html" class="sub-link" id="s-rural">Rural Life</a>
-          <a href="sviatohirsk.html" class="sub-link" id="s-sviatohirsk">Sviatohirsk, Ukraine — Before 2022</a>
-          <a href="mrs-hannusia.html" class="sub-link" id="s-hannusia">Mrs. Hannusia</a>
-        </div>
-      </div>
-
-      <!-- Video -->
-      <div class="menu-col">
-        <a href="video.html" class="menu-heading" id="m-video">Video</a>
-      </div>
-
-      <!-- Exhibitions -->
-      <div class="menu-col">
-        <a href="#exhibitions" class="menu-heading is-placeholder" id="m-exhibitions">Exhibitions</a>
-      </div>
-
-      <!-- Contact -->
-      <div class="menu-col">
-        <a href="contact.html" class="menu-heading" id="m-contact">Contact</a>
-      </div>
-
-    </div>
-
-    <!-- Три метелики в одну стрічку над квітами -->
-    <div class="butterflies-row" aria-hidden="true">
-      <div class="bf purple">
-        <div class="wing left"></div>
-        <div class="wing right"></div>
-        <div class="body"></div>
-      </div>
-      <div class="bf yellow">
-        <div class="wing left"></div>
-        <div class="wing right"></div>
-        <div class="body"></div>
-      </div>
-      <div class="bf green">
-        <div class="wing left"></div>
-        <div class="wing right"></div>
-        <div class="body"></div>
-      </div>
+    <div class="gallery">
+      <img src="color-green.jpg" alt="Green" class="img1" onclick="openLightbox(this)">
+      <img src="color-red.jpg" alt="Red" class="img2" onclick="openLightbox(this)">
+      <img src="color-yellow.jpg" alt="Yellow" class="img3" onclick="openLightbox(this)">
+      <img src="color-leaves.jpg" alt="Leaves" class="img4" onclick="openLightbox(this)">
+      <img src="color-tall.jpg" alt="Tall" class="img5" onclick="openLightbox(this)">
     </div>
   </main>
 
-  <div class="flower-strip">
-    <img id="menu-bg-img" src="menu-bg.jpg" alt="">
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <a href="#" class="lightbox-close" id="lightbox-close" aria-label="Close" onclick="closeLightbox(); return false;">×</a>
+    <img id="lightbox-img" src="" alt="">
   </div>
 
   <script>
-    const bgImg = document.getElementById('menu-bg-img');
-    bgImg.addEventListener('error', function () {
-      if (!this.dataset.triedSubfolder) {
-        this.dataset.triedSubfolder = '1';
-        this.src = 'images/menu-bg.jpg';
-      }
-    });
-
-    const translations = {
-      en: {
-        title: "Menu — Korenieva Tamara",
-        backTitle: "Back",
-        about: "About",
-        artistic: "Artistic Series",
-        "out-of-darkness": "Out of Darkness",
-        colors: "Searching for Colors…",
-        "photo-watercolors": "Photo-Watercolors",
-        collages: "Collages",
-        macro: "Macro",
-        photography: "Photography",
-        "passing-by": "Passing By…",
-        "rural-life": "Rural Life",
-        sviatohirsk: "Sviatohirsk, Ukraine — Before 2022",
-        "mrs-hannusia": "Mrs. Hannusia",
-        video: "Video",
-        exhibitions: "Exhibitions",
-        contact: "Contact"
-      },
-      uk: {
-        title: "Меню — Korenieva Tamara",
-        backTitle: "Назад",
-        about: "Про мене",
-        artistic: "Художні серії",
-        "out-of-darkness": "З темряви",
-        colors: "У пошуках кольорів…",
-        "photo-watercolors": "Фотоакварелі",
-        collages: "Колажі",
-        macro: "Макро",
-        photography: "Фотографія",
-        "passing-by": "Проходячи повз…",
-        "rural-life": "В селі…",
-        sviatohirsk: "Святогірськ, Україна — до 2022",
-        "mrs-hannusia": "Пані Ганнуся",
-        video: "Відео",
-        exhibitions: "Виставки",
-        contact: "Контакти"
-      }
-    };
-
     const savedLang = localStorage.getItem('siteLang') || 'en';
     document.documentElement.lang = savedLang;
 
-    const dict = translations[savedLang] || translations.en;
-    document.title = dict.title;
+    if (savedLang === 'uk') {
+      document.title = 'У пошуках кольору — Korenieva Tamara';
+      const backBtn = document.getElementById('back-btn');
+      backBtn.setAttribute('title', 'Назад');
+      backBtn.setAttribute('aria-label', 'Назад');
 
-    const backBtn = document.getElementById('back-btn');
-    backBtn.setAttribute('title', dict.backTitle);
-    backBtn.setAttribute('aria-label', dict.backTitle);
+      document.getElementById('page-title').innerHTML = 'У пошуках <span class="accent">кольору</span>...';
+      document.getElementById('quote-text').textContent =
+        '«Колір — це ціла область електромагнітного спектра, тоді як конкретний колір відповідає певній довжині хвилі в цьому спектрі, яку можна виміряти монохроматором».';
+      document.getElementById('quote-author').textContent = 'Б. Єніхен';
+      document.getElementById('personal-note').textContent =
+        'Але для мене колір залишається незбагненною таємницею...';
+    }
 
-    const map = {
-      'm-about': 'about',
-      'm-artistic': 'artistic',
-      's-darkness': 'out-of-darkness',
-      's-colors': 'colors',
-      's-watercolors': 'photo-watercolors',
-      's-collages': 'collages',
-      'm-macro': 'macro',
-      'm-photo': 'photography',
-      's-passing': 'passing-by',
-      's-rural': 'rural-life',
-      's-sviatohirsk': 'sviatohirsk',
-      's-hannusia': 'mrs-hannusia',
-      'm-video': 'video',
-      'm-exhibitions': 'exhibitions',
-      'm-contact': 'contact'
-    };
+    function openLightbox(img) {
+      document.getElementById('lightbox-img').src = img.src;
+      document.getElementById('lightbox-img').alt = img.alt || '';
+      document.getElementById('lightbox').classList.add('active');
+    }
 
-    Object.entries(map).forEach(([id, key]) => {
-      const el = document.getElementById(id);
-      if (el && dict[key]) {
-        el.textContent = dict[key];
-      }
-    });
-
-    document.getElementById('m-exhibitions').addEventListener('click', function (e) {
-      e.preventDefault();
-    });
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('active');
+    }
   </script>
 
 </body>
