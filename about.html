@@ -5,11 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>About — Korenieva Tamara</title>
   <style>
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       margin: 0;
       font-family: Arial, sans-serif;
-      background-color: white;
-      color: #333;
+      background-color: #ffffff;
+      color: #333333;
       line-height: 1.6;
     }
 
@@ -17,26 +21,29 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 28px 40px 10px;
+      padding: 24px 40px 10px;
     }
 
-    .close-icon {
-      font-size: 28px;
+    .back-arrow {
+      font-size: 32px;
       text-decoration: none;
-      color: #333;
+      color: #2f2f2f;
       line-height: 1;
+      padding: 4px 8px;
+      transition: color 0.2s ease, transform 0.2s ease;
     }
 
-    .close-icon:hover {
-      color: #6b7c3a;
+    .back-arrow:hover {
+      color: #4f6224;
+      transform: translateX(-3px);
     }
 
     .logo {
       font-size: 22px;
-      letter-spacing: 3px;
-      color: #6b7c3a;
+      letter-spacing: 3.5px;
+      color: #4f6224;
       margin: 0;
-      font-weight: normal;
+      font-weight: 600;
     }
 
     .content {
@@ -63,10 +70,10 @@
     }
 
     .text h1 {
-      font-size: 26px;
-      font-weight: normal;
+      font-size: 28px;
+      font-weight: 500;
       margin: 0 0 24px 0;
-      color: #333;
+      color: #222222;
     }
 
     .text .subtitle {
@@ -79,14 +86,28 @@
     .text p {
       font-size: 15px;
       margin: 0 0 18px 0;
-      color: #444;
+      color: #444444;
+    }
+
+    @media (max-width: 900px) {
+      .top {
+        padding: 18px 20px 8px;
+      }
+
+      .logo {
+        font-size: 18px;
+        letter-spacing: 2px;
+      }
     }
 
     @media (max-width: 800px) {
       .content {
         flex-direction: column;
         gap: 30px;
+        margin: 24px auto 60px;
+        padding: 0 20px;
       }
+
       .portrait {
         width: 220px;
         margin: 0 auto;
@@ -97,11 +118,11 @@
 <body>
 
   <div class="top">
-    <a href="menu.html" class="close-icon">×</a>
+    <a href="menu.html" class="back-arrow" id="back-btn" title="Back" aria-label="Back">←</a>
     <h1 class="logo">KORENIEVA TAMARA</h1>
   </div>
 
-  <div class="content">
+  <main class="content">
     <div class="portrait">
       <img src="portrait.jpg" alt="Korenieva Tamara">
     </div>
@@ -130,7 +151,7 @@
 
       <p>Thank you for visiting and seeing the world through my eyes.</p>
     </div>
-  </div>
+  </main>
 
   <script>
     const ukAboutHTML = `
@@ -161,6 +182,9 @@
 
     if (savedLang === 'uk') {
       document.title = 'Про мене — Korenieva Tamara';
+      const backBtn = document.getElementById('back-btn');
+      backBtn.setAttribute('title', 'Назад');
+      backBtn.setAttribute('aria-label', 'Назад');
       document.getElementById('about-content').innerHTML = ukAboutHTML;
     }
   </script>
