@@ -5,11 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>My heart is with them forever… — Korenieva Tamara</title>
   <style>
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       margin: 0;
       font-family: Arial, sans-serif;
-      background-color: white;
-      color: #333;
+      background-color: #ffffff;
+      color: #333333;
     }
 
     .top {
@@ -19,23 +23,26 @@
       padding: 22px 40px 8px;
     }
 
-    .close-icon {
-      font-size: 26px;
+    .back-arrow {
+      font-size: 30px;
       text-decoration: none;
-      color: #333;
+      color: #2f2f2f;
       line-height: 1;
+      padding: 4px 8px;
+      transition: color 0.2s ease, transform 0.2s ease;
     }
 
-    .close-icon:hover {
-      color: #6b7c3a;
+    .back-arrow:hover {
+      color: #4f6224;
+      transform: translateX(-3px);
     }
 
     .logo {
-      font-size: 20px;
-      letter-spacing: 3px;
-      color: #6b7c3a;
+      font-size: 22px;
+      letter-spacing: 3.5px;
+      color: #4f6224;
       margin: 0;
-      font-weight: normal;
+      font-weight: 600;
     }
 
     .content {
@@ -46,9 +53,9 @@
 
     .title {
       font-size: 26px;
-      font-weight: normal;
+      font-weight: 500;
       margin: 0 0 28px 0;
-      color: #333;
+      color: #222222;
       line-height: 1.35;
     }
 
@@ -81,7 +88,7 @@
       padding-bottom: 56.25%;
       height: 0;
       overflow: hidden;
-      background: #111;
+      background: #111111;
     }
 
     .video-wrapper iframe {
@@ -95,14 +102,14 @@
 
     .caption {
       font-size: 15px;
-      color: #555;
+      color: #555555;
       margin-top: 12px;
       line-height: 1.45;
     }
 
     .music {
       font-size: 13.5px;
-      color: #777;
+      color: #777777;
       margin-top: 4px;
       font-style: italic;
     }
@@ -111,9 +118,16 @@
       .top {
         padding: 16px 20px 6px;
       }
+
+      .logo {
+        font-size: 18px;
+        letter-spacing: 2px;
+      }
+
       .content {
         padding: 0 18px;
       }
+
       .title {
         font-size: 22px;
       }
@@ -123,11 +137,11 @@
 <body>
 
   <div class="top">
-    <a href="menu.html" class="close-icon">×</a>
+    <a href="menu.html" class="back-arrow" id="back-btn" title="Back" aria-label="Back">←</a>
     <h1 class="logo">KORENIEVA TAMARA</h1>
   </div>
 
-  <div class="content">
+  <main class="content">
     <h2 class="title" id="page-title">My heart is with them forever…</h2>
 
     <div class="epigraph" id="page-epigraph">
@@ -167,7 +181,7 @@
       <div class="music" id="mus-3">Music: Anastasiia Brezitska — “Liudy-Tytany”</div>
     </div>
 
-  </div>
+  </main>
 
   <script>
     const savedLang = localStorage.getItem('siteLang') || 'en';
@@ -175,6 +189,10 @@
 
     if (savedLang === 'uk') {
       document.title = 'Моє серце назавжди з ними… — Korenieva Tamara';
+      const backBtn = document.getElementById('back-btn');
+      backBtn.setAttribute('title', 'Назад');
+      backBtn.setAttribute('aria-label', 'Назад');
+
       document.getElementById('page-title').textContent = 'Моє серце назавжди з ними…';
       document.getElementById('page-epigraph').innerHTML = `
         <p>За два роки волонтерства в лікарні я познайомилася з багатьма молодими хлопцями. У кожного з них була своя історія, свій біль, свої випробування і свій шлях уперед.</p>
