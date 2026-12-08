@@ -5,10 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Contact — Korenieva Tamara</title>
   <style>
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       margin: 0;
       font-family: Arial, sans-serif;
-      background-color: #111;
+      background-color: #111111;
       height: 100vh;
       overflow: hidden;
     }
@@ -25,23 +29,26 @@
       padding: 24px 40px;
     }
 
-    .close-icon {
-      font-size: 26px;
+    .back-arrow {
+      font-size: 32px;
       text-decoration: none;
-      color: #333;
+      color: #2f2f2f;
       line-height: 1;
+      padding: 4px 8px;
+      transition: color 0.2s ease, transform 0.2s ease;
     }
 
-    .close-icon:hover {
-      color: #6b7c3a;
+    .back-arrow:hover {
+      color: #4f6224;
+      transform: translateX(-3px);
     }
 
     .logo {
-      font-size: 20px;
-      letter-spacing: 3px;
-      color: #6b7c3a;
+      font-size: 22px;
+      letter-spacing: 3.5px;
+      color: #4f6224;
       margin: 0;
-      font-weight: normal;
+      font-weight: 600;
     }
 
     .background {
@@ -67,7 +74,6 @@
       text-align: center;
       z-index: 10;
       padding: 18vh 20px 20px;
-      box-sizing: border-box;
     }
 
     .title {
@@ -76,21 +82,21 @@
       margin: 0 0 18px 0;
       color: #2c2c2c;
       letter-spacing: 1px;
-      text-shadow: 0 1px 2px rgba(255,255,255,0.6);
+      text-shadow: 0 1px 2px rgba(255, 255, 255, 0.6);
     }
 
     .text {
       font-size: 17px;
-      color: #333;
+      color: #333333;
       line-height: 1.6;
       margin: 0 0 28px 0;
       max-width: 420px;
-      text-shadow: 0 1px 2px rgba(255,255,255,0.5);
+      text-shadow: 0 1px 2px rgba(255, 255, 255, 0.5);
     }
 
     .email {
       font-size: 19px;
-      color: #6b7c3a;
+      color: #4f6224;
       text-decoration: none;
       letter-spacing: 0.4px;
       font-weight: 500;
@@ -104,15 +110,24 @@
       .top {
         padding: 18px 20px;
       }
+
+      .logo {
+        font-size: 18px;
+        letter-spacing: 2px;
+      }
+
       .content {
         padding-top: 16vh;
       }
+
       .title {
         font-size: 28px;
       }
+
       .text {
         font-size: 15px;
       }
+
       .email {
         font-size: 17px;
       }
@@ -124,18 +139,18 @@
   <img src="contact-bg.jpg" alt="" class="background">
 
   <div class="top">
-    <a href="menu.html" class="close-icon">×</a>
+    <a href="menu.html" class="back-arrow" id="back-btn" title="Back" aria-label="Back">←</a>
     <h1 class="logo">KORENIEVA TAMARA</h1>
   </div>
 
-  <div class="content">
+  <main class="content">
     <h2 class="title" id="page-title">Contact</h2>
     <p class="text" id="page-text">
       If you would like to get in touch,<br>
       feel free to write to me.
     </p>
     <a class="email" href="mailto:KTA0711gm@gmail.com">KTA0711gm@gmail.com</a>
-  </div>
+  </main>
 
   <script>
     const savedLang = localStorage.getItem('siteLang') || 'en';
@@ -143,6 +158,10 @@
 
     if (savedLang === 'uk') {
       document.title = 'Контакти — Korenieva Tamara';
+      const backBtn = document.getElementById('back-btn');
+      backBtn.setAttribute('title', 'Назад');
+      backBtn.setAttribute('aria-label', 'Назад');
+
       document.getElementById('page-title').textContent = 'Контакти';
       document.getElementById('page-text').innerHTML = `
         Якщо ви бажаєте зі мною зв’язатися,<br>
