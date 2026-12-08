@@ -5,37 +5,44 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Rural Life — Korenieva Tamara</title>
   <style>
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       margin: 0;
       font-family: Arial, sans-serif;
-      background-color: white;
-      color: #333;
+      background-color: #ffffff;
+      color: #333333;
     }
 
     .top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 28px 40px 10px;
+      padding: 24px 40px 10px;
     }
 
-    .close-icon {
-      font-size: 28px;
+    .back-arrow {
+      font-size: 32px;
       text-decoration: none;
-      color: #333;
+      color: #2f2f2f;
       line-height: 1;
+      padding: 4px 8px;
+      transition: color 0.2s ease, transform 0.2s ease;
     }
 
-    .close-icon:hover {
-      color: #6b7c3a;
+    .back-arrow:hover {
+      color: #4f6224;
+      transform: translateX(-3px);
     }
 
     .logo {
       font-size: 22px;
-      letter-spacing: 3px;
-      color: #6b7c3a;
+      letter-spacing: 3.5px;
+      color: #4f6224;
       margin: 0;
-      font-weight: normal;
+      font-weight: 600;
     }
 
     .content {
@@ -45,18 +52,18 @@
     }
 
     .title {
-      font-size: 26px;
-      font-weight: normal;
+      font-size: 28px;
+      font-weight: 500;
       margin-bottom: 18px;
-      color: #333;
+      color: #222222;
     }
 
     .description {
       font-size: 14px;
-      color: #555;
+      color: #555555;
       max-width: 920px;
-      line-height: 1.45;
-      margin-bottom: 24px;
+      line-height: 1.5;
+      margin: 0 0 24px;
     }
 
     .gallery {
@@ -71,25 +78,23 @@
       object-fit: cover;
       display: block;
       cursor: pointer;
-      transition: opacity 0.3s;
+      transition: opacity 0.25s ease;
     }
 
     .gallery img:hover {
       opacity: 0.88;
     }
 
-    /* Lightbox */
+    /* Lightbox на суцільному чорному тлі */
     .lightbox {
       display: none;
       position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(0,0,0,0.93);
+      inset: 0;
+      background-color: #000000;
       z-index: 1000;
       justify-content: center;
       align-items: center;
+      padding: 24px 72px;
     }
 
     .lightbox.active {
@@ -98,96 +103,239 @@
 
     .lightbox img {
       max-width: 92%;
-      max-height: 90%;
+      max-height: 92vh;
       object-fit: contain;
+      user-select: none;
     }
 
     .lightbox-close {
       position: absolute;
-      top: 25px;
-      right: 35px;
-      color: white;
-      font-size: 36px;
+      top: 20px;
+      right: 30px;
+      color: #ffffff;
+      font-size: 40px;
+      line-height: 1;
       cursor: pointer;
       text-decoration: none;
+      padding: 4px 10px;
+      opacity: 0.85;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .lightbox-close:hover {
+      opacity: 1;
+      transform: scale(1.08);
+    }
+
+    .lightbox-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 50%;
+      width: 48px;
+      height: 48px;
+      font-size: 24px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0.85;
+      transition: background-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .lightbox-nav:hover {
+      background: rgba(255, 255, 255, 0.2);
+      opacity: 1;
+    }
+
+    .lightbox-prev {
+      left: 22px;
+    }
+
+    .lightbox-next {
+      right: 22px;
+    }
+
+    .lightbox-counter {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: rgba(255, 255, 255, 0.75);
+      font-size: 14px;
+      letter-spacing: 1px;
+      user-select: none;
+    }
+
+    @media (max-width: 900px) {
+      .top {
+        padding: 18px 20px 8px;
+      }
+
+      .logo {
+        font-size: 18px;
+        letter-spacing: 2px;
+      }
+
+      .content {
+        margin: 20px auto 50px;
+        padding: 0 20px;
+      }
+
+      .lightbox {
+        padding: 20px 54px;
+      }
+
+      .lightbox-nav {
+        width: 40px;
+        height: 40px;
+        font-size: 20px;
+      }
+
+      .lightbox-prev {
+        left: 10px;
+      }
+
+      .lightbox-next {
+        right: 10px;
+      }
     }
   </style>
 </head>
 <body>
 
   <div class="top">
-    <a href="menu.html" class="close-icon">×</a>
+    <a href="menu.html" class="back-arrow" id="back-btn" title="Back" aria-label="Back">←</a>
     <h1 class="logo">KORENIEVA TAMARA</h1>
   </div>
 
-  <div class="content">
+  <main class="content">
     <h2 class="title" id="page-title">Rural Life</h2>
-    
+
     <p class="description" id="page-description">
       Sometimes I wonder whether the photographs that feel special to me might go unnoticed by others. After all, behind every photograph there is a moment only you remember: your mood, your feelings, and that special excitement you experienced as you pressed the shutter. My grandmother, my father’s mother, lived in a village in the Sumy region of Ukraine. Every summer, when I was a child, I would travel there to visit her. That is where my love for the countryside, its people, and the unique atmosphere of rural life began. It is a completely different world, where everything is close at hand: people, animals, birds, insects… And the sky seems closer to the earth. During the day, the clouds seem almost ready to touch the ground, while at night you can spend hours gazing at the stars. I have always felt something special there — a sense of space and freedom. Even now, I keep searching for those same scents from my grandmother’s garden — tomatoes, cucumbers, dill, freshly dug potatoes… Yet no scent can bring me back there completely. Perhaps that is why I photograph rural life. These photographs hold more than what I see; they also hold what has stayed with me since childhood: the warmth of memories, a sense of freedom, and a love for a simple, authentic way of life.
     </p>
 
     <div class="gallery">
-      <img src="s1.jpg" alt="1" onclick="openLightbox(this)">
-      <img src="s2.jpg" alt="2" onclick="openLightbox(this)">
-      <img src="s3.jpg" alt="3" onclick="openLightbox(this)">
-      <img src="s4.jpg" alt="4" onclick="openLightbox(this)">
-      <img src="s5.jpg" alt="5" onclick="openLightbox(this)">
-      <img src="s6.jpg" alt="6" onclick="openLightbox(this)">
-      <img src="s7.jpg" alt="7" onclick="openLightbox(this)">
-      <img src="s8.jpg" alt="8" onclick="openLightbox(this)">
-      <img src="s9.jpg" alt="9" onclick="openLightbox(this)">
-      <img src="s10.jpg" alt="10" onclick="openLightbox(this)">
-      <img src="s11.jpg" alt="11" onclick="openLightbox(this)">
-      <img src="s12.jpg" alt="12" onclick="openLightbox(this)">
-      <img src="s13.jpg" alt="13" onclick="openLightbox(this)">
-      <img src="s14.jpg" alt="14" onclick="openLightbox(this)">
-      <img src="s15.jpg" alt="15" onclick="openLightbox(this)">
-      <img src="s16.jpg" alt="16" onclick="openLightbox(this)">
-      <img src="s17.jpg" alt="17" onclick="openLightbox(this)">
-      <img src="s18.jpg" alt="18" onclick="openLightbox(this)">
-      <img src="s19.jpg" alt="19" onclick="openLightbox(this)">
-      <img src="s20.jpg" alt="20" onclick="openLightbox(this)">
-      <img src="s21.jpg" alt="21" onclick="openLightbox(this)">
-      <img src="s22.jpg" alt="22" onclick="openLightbox(this)">
-      <img src="s23.jpg" alt="23" onclick="openLightbox(this)">
-      <img src="s24.jpg" alt="24" onclick="openLightbox(this)">
-      <img src="s25.jpg" alt="25" onclick="openLightbox(this)">
-      <img src="s26.jpg" alt="26" onclick="openLightbox(this)">
-      <img src="s27.jpg" alt="27" onclick="openLightbox(this)">
-      <img src="s28.jpg" alt="28" onclick="openLightbox(this)">
-      <img src="s29.jpg" alt="29" onclick="openLightbox(this)">
-      <img src="s30.jpg" alt="30" onclick="openLightbox(this)">
-      <img src="s31.jpg" alt="31" onclick="openLightbox(this)">
-      <img src="s32.jpg" alt="32" onclick="openLightbox(this)">
+      <img src="s1.jpg" alt="1" onclick="openLightbox(0)">
+      <img src="s2.jpg" alt="2" onclick="openLightbox(1)">
+      <img src="s3.jpg" alt="3" onclick="openLightbox(2)">
+      <img src="s4.jpg" alt="4" onclick="openLightbox(3)">
+      <img src="s5.jpg" alt="5" onclick="openLightbox(4)">
+      <img src="s6.jpg" alt="6" onclick="openLightbox(5)">
+      <img src="s7.jpg" alt="7" onclick="openLightbox(6)">
+      <img src="s8.jpg" alt="8" onclick="openLightbox(7)">
+      <img src="s9.jpg" alt="9" onclick="openLightbox(8)">
+      <img src="s10.jpg" alt="10" onclick="openLightbox(9)">
+      <img src="s11.jpg" alt="11" onclick="openLightbox(10)">
+      <img src="s12.jpg" alt="12" onclick="openLightbox(11)">
+      <img src="s13.jpg" alt="13" onclick="openLightbox(12)">
+      <img src="s14.jpg" alt="14" onclick="openLightbox(13)">
+      <img src="s15.jpg" alt="15" onclick="openLightbox(14)">
+      <img src="s16.jpg" alt="16" onclick="openLightbox(15)">
+      <img src="s17.jpg" alt="17" onclick="openLightbox(16)">
+      <img src="s18.jpg" alt="18" onclick="openLightbox(17)">
+      <img src="s19.jpg" alt="19" onclick="openLightbox(18)">
+      <img src="s20.jpg" alt="20" onclick="openLightbox(19)">
+      <img src="s21.jpg" alt="21" onclick="openLightbox(20)">
+      <img src="s22.jpg" alt="22" onclick="openLightbox(21)">
+      <img src="s23.jpg" alt="23" onclick="openLightbox(22)">
+      <img src="s24.jpg" alt="24" onclick="openLightbox(23)">
+      <img src="s25.jpg" alt="25" onclick="openLightbox(24)">
+      <img src="s26.jpg" alt="26" onclick="openLightbox(25)">
+      <img src="s27.jpg" alt="27" onclick="openLightbox(26)">
+      <img src="s28.jpg" alt="28" onclick="openLightbox(27)">
+      <img src="s29.jpg" alt="29" onclick="openLightbox(28)">
+      <img src="s30.jpg" alt="30" onclick="openLightbox(29)">
+      <img src="s31.jpg" alt="31" onclick="openLightbox(30)">
+      <img src="s32.jpg" alt="32" onclick="openLightbox(31)">
     </div>
-  </div>
+  </main>
 
-  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
-    <a href="#" class="lightbox-close" onclick="closeLightbox(); return false;">×</a>
+  <div class="lightbox" id="lightbox" onclick="handleBackdropClick(event)">
+    <a href="#" class="lightbox-close" id="lightbox-close" title="Close" aria-label="Close" onclick="closeLightbox(event)">×</a>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" title="Previous" aria-label="Previous" onclick="changePhoto(-1, event)">←</button>
     <img id="lightbox-img" src="" alt="">
+    <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" title="Next" aria-label="Next" onclick="changePhoto(1, event)">→</button>
+    <div class="lightbox-counter" id="lightbox-counter"></div>
   </div>
 
   <script>
-    // ===== Мова =====
     const savedLang = localStorage.getItem('siteLang') || 'en';
     document.documentElement.lang = savedLang;
 
+    const prevBtn = document.getElementById('lightbox-prev');
+    const nextBtn = document.getElementById('lightbox-next');
+    const closeBtn = document.getElementById('lightbox-close');
+
     if (savedLang === 'uk') {
       document.title = 'В селі — Korenieva Tamara';
+      const backBtn = document.getElementById('back-btn');
+      backBtn.setAttribute('title', 'Назад');
+      backBtn.setAttribute('aria-label', 'Назад');
+
       document.getElementById('page-title').textContent = 'В селі';
       document.getElementById('page-description').textContent = 'Іноді я думаю про те, що фотографії, які здаються особливими мені, можуть залишитися непоміченими іншими. Адже за кожним знімком є мить, яку пам’ятаєш саме ти: свій настрій, почуття, те особливе хвилювання, яке переживала, натискаючи на кнопку камери. Моя бабуся, татова мама, жила в селі на Сумщині. Щоліта в дитинстві я їхала до неї в гості. Саме звідти — моя любов до сільської природи, людей і неповторної атмосфери сільського життя. Це зовсім інший світ, де все поруч: люди, тварини, птахи, комахи… І небо ніби ближче до землі. Вдень здається, що хмари ось-ось торкнуться її, а вночі можна довго роздивлятися зорі. Тут я завжди відчувала щось особливе — простір і свободу. Я й досі намагаюся знайти ті самі аромати з бабусиного городу — помідорів, огірків, кропу, свіжої картоплі… Але жоден запах не повертає мене туди повністю. Мабуть, тому я й фотографую сільське життя. У цих світлинах є не лише побачене, а й те, що залишилося зі мною з дитинства: тепло спогадів, відчуття свободи й любов до простого, справжнього життя.';
+
+      prevBtn.setAttribute('title', 'Попереднє фото');
+      prevBtn.setAttribute('aria-label', 'Попереднє фото');
+      nextBtn.setAttribute('title', 'Наступне фото');
+      nextBtn.setAttribute('aria-label', 'Наступне фото');
+      closeBtn.setAttribute('title', 'Закрити');
+      closeBtn.setAttribute('aria-label', 'Закрити');
     }
 
-    // ===== Lightbox =====
-    function openLightbox(img) {
-      document.getElementById('lightbox-img').src = img.src;
+    const galleryImages = Array.from(document.querySelectorAll('.gallery img'));
+    let currentIndex = 0;
+
+    function updateLightboxPhoto() {
+      const target = galleryImages[currentIndex];
+      const lightboxImg = document.getElementById('lightbox-img');
+      lightboxImg.src = target.currentSrc || target.src;
+      lightboxImg.alt = target.alt || '';
+      document.getElementById('lightbox-counter').textContent =
+        `${currentIndex + 1} / ${galleryImages.length}`;
+    }
+
+    function openLightbox(index) {
+      currentIndex = index;
+      updateLightboxPhoto();
       document.getElementById('lightbox').classList.add('active');
     }
 
-    function closeLightbox() {
+    function changePhoto(step, event) {
+      if (event) event.stopPropagation();
+      currentIndex = (currentIndex + step + galleryImages.length) % galleryImages.length;
+      updateLightboxPhoto();
+    }
+
+    function handleBackdropClick(event) {
+      if (event.target.id === 'lightbox') {
+        closeLightbox(event);
+      }
+    }
+
+    function closeLightbox(event) {
+      if (event) event.preventDefault();
       document.getElementById('lightbox').classList.remove('active');
     }
+
+    document.addEventListener('keydown', function (event) {
+      const lightbox = document.getElementById('lightbox');
+      if (!lightbox.classList.contains('active')) return;
+
+      if (event.key === 'ArrowRight') {
+        changePhoto(1);
+      } else if (event.key === 'ArrowLeft') {
+        changePhoto(-1);
+      } else if (event.key === 'Escape') {
+        closeLightbox();
+      }
+    });
   </script>
 
 </body>
