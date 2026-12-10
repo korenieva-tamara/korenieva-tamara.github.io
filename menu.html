@@ -440,15 +440,11 @@
       'm-contact': 'contact'
     };
 
-    Object.entries(map).forEach(([id, key]) => {
+   Object.entries(map).forEach(([id, key]) => {
       const el = document.getElementById(id);
       if (el && dict[key]) {
         el.textContent = dict[key];
       }
-    });
-
-    document.getElementById('m-exhibitions').addEventListener('click', function (e) {
-      e.preventDefault();
     });
   </script>
 
