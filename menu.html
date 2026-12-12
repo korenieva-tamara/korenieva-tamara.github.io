@@ -91,6 +91,10 @@
       color: #4f6224;
     }
 
+    .menu-heading.is-placeholder {
+      cursor: default;
+    }
+
     .sub-list {
       display: flex;
       flex-direction: column;
@@ -291,14 +295,14 @@
       }
 
       .sub-link {
-        font-size: 17px !important;
-        color: #6f4c8a !important;
-        font-weight: 500 !important;
+        font-size: 17px;
+        color: #6f4c8a;
+        font-weight: 500;
       }
 
       .sub-link:hover,
       .sub-link:active {
-        color: #533569 !important;
+        color: #533569;
       }
 
       .butterflies-row {
@@ -356,7 +360,7 @@
       </div>
 
       <div class="menu-col">
-        <a href="exhibitions.html" class="menu-heading" id="m-exhibitions">Exhibitions</a>
+       <a href="exhibitions.html" class="menu-heading" id="m-exhibitions">Exhibitions</a>
       </div>
 
       <div class="menu-col">
@@ -466,7 +470,7 @@
       'm-contact': 'contact'
     };
 
-    Object.entries(map).forEach(([id, key]) => {
+   Object.entries(map).forEach(([id, key]) => {
       const el = document.getElementById(id);
       if (el && dict[key]) {
         el.textContent = dict[key];
