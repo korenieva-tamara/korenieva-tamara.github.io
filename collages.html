@@ -14,6 +14,7 @@
       font-family: Arial, sans-serif;
       background-color: #ffffff;
       color: #333333;
+      overflow-x: hidden;
     }
 
     .top {
@@ -75,6 +76,7 @@
     .gallery img {
       height: 260px;
       width: auto;
+      max-width: 100%;
       display: block;
       cursor: pointer;
       transition: opacity 0.25s ease;
@@ -103,6 +105,20 @@
     @media (max-width: 800px) {
       .gallery {
         grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .gallery {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .gallery img {
+        width: 100%;
+        height: auto;
+        max-height: none;
+        object-fit: contain;
       }
     }
 
